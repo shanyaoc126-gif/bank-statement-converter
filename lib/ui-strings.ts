@@ -10,7 +10,7 @@ const primary = {
   heroDisplay: "Bank statement converter — PDF to Excel or CSV",
   copyrightLine: "© {year} Bank Statement Converter",
   faqHeading: "Frequently asked questions",
-  backToTool: "Back to the converter",
+  backToTool: "Choose file",
 
   // tool: region and choosing a file
   toolLabel: "Bank statement converter",
