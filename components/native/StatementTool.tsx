@@ -220,6 +220,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
   return (
     <section
       className="ss-tool"
+      data-capability="convert-statement"
       data-operation="convert-statement"
       data-state={state}
       data-error={state === "error" ? error?.code : undefined}
@@ -227,51 +228,61 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     >
       <div className="ss-tool-body">
         <div className="ss-tool-part">
-          {file ? (
-            <div className="ss-chosen">
-              <svg className="ss-chosen-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z" strokeLinejoin="round" />
-                <path d="M14 3v4.5h4.5" strokeLinejoin="round" />
-              </svg>
-              <div className="ss-chosen-text">
-                <div className="ss-chosen-name">{file.name}</div>
-                <div className="ss-chosen-meta">{formatSize(file.size)}</div>
-              </div>
-              <button type="button" className="ss-quiet" onClick={reset}>{t.remove}</button>
-            </div>
-          ) : (
-            <label
-              className={`ss-drop${dragOver ? " is-dragover" : ""}`}
-              onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-              onDragLeave={() => setDragOver(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragOver(false);
-                const chosen = e.dataTransfer.files?.[0];
+          <div
+            className={`ss-drop${dragOver ? " is-dragover" : ""}${file ? " has-file" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              const chosen = e.dataTransfer.files?.[0];
+              if (chosen) void acceptFile(chosen);
+            }}
+          >
+            <input
+              id="statement-file"
+              ref={inputRef}
+              data-tool-input="statement"
+              className="ss-file-input"
+              type="file"
+              accept="application/pdf,.pdf"
+              aria-label={t.dropAria}
+              onChange={(e) => {
+                const chosen = e.target.files?.[0];
                 if (chosen) void acceptFile(chosen);
               }}
-            >
-              <input
-                ref={inputRef}
-                className="ss-file-input"
-                type="file"
-                accept="application/pdf,.pdf"
-                aria-label={t.dropAria}
-                onChange={(e) => {
-                  const chosen = e.target.files?.[0];
-                  if (chosen) void acceptFile(chosen);
+            />
+            {file ? (
+              <div className="ss-chosen">
+                <svg className="ss-chosen-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z" strokeLinejoin="round" />
+                  <path d="M14 3v4.5h4.5" strokeLinejoin="round" />
+                </svg>
+                <div className="ss-chosen-text">
+                  <div className="ss-chosen-name">{file.name}</div>
+                  <div className="ss-chosen-meta">{formatSize(file.size)}</div>
+                </div>
+                <label className="ss-quiet" htmlFor="statement-file">{t.chooseFile}</label>
+                <button type="button" className="ss-quiet" onClick={reset}>{t.remove}</button>
+              </div>
+            ) : (
+              <div
+                className="ss-drop-face"
+                onClick={(e) => {
+                  if (!(e.target as HTMLElement).closest("label")) inputRef.current?.click();
                 }}
-              />
-              <svg className="ss-drop-arrow" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                <path d="M12 16V4m0 0L7 9m5-5 5 5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" strokeLinecap="round" />
-              </svg>
-              <p className="ss-drop-lead">{t.dropLead}</p>
-              <p className="ss-drop-or">{t.dropOr}</p>
-              <span className="ss-secondary ss-choose-look" aria-hidden="true">{t.chooseFile}</span>
-              <p className="ss-file-hint">{t.dropHint}</p>
-            </label>
-          )}
+              >
+                <svg className="ss-drop-arrow" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M12 16V4m0 0L7 9m5-5 5 5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" strokeLinecap="round" />
+                </svg>
+                <p className="ss-drop-lead">{t.dropLead}</p>
+                <p className="ss-drop-or">{t.dropOr}</p>
+                <label className="ss-secondary ss-choose-look" htmlFor="statement-file">{t.chooseFile}</label>
+                <p className="ss-file-hint">{t.dropHint}</p>
+              </div>
+            )}
+          </div>
 
           {state === "ready" ? <p className="ss-file-hint ss-ready-hint">{t.chosenReady}</p> : null}
 

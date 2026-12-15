@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { PricingPlans, type PlanCard } from "../site/PricingPlans";
-import { CtaRow, FaqList, renderProse, SectionBlock } from "../site/prose";
+import { CtaRow, FaqList, renderInline, renderProse, SectionBlock } from "../site/prose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
@@ -38,7 +38,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
       <main id="main" className="ss-page-light">
         <div className="ss-shell ss-doc-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="ss-doc-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="ss-doc-lede">{renderInline(content.heroText)}</p> : null}
         </div>
         {plans ? (
           <section id={plans.id} className="ss-section">
