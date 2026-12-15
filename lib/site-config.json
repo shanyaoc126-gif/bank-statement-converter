@@ -102,6 +102,31 @@
       "lastModified": "2026-12-15"
     },
     {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Bank Statement Converter – Free PDF to Excel & CSV",
+      "description": "What Bank Statement Converter is, how the browser-based PDF to Excel and CSV conversion works, who it is for, and how your statements stay private.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Bank Statement Converter",
@@ -220,6 +245,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -853,14 +882,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1076,6 +1097,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     },
@@ -1110,5 +1135,13 @@
       ]
     }
   ],
-  "footerNote": "Bank Statement Converter is an independent tool and is not affiliated with any bank. Free conversions run entirely on your device; results are estimates of your statement's own data, not financial advice."
+  "footerNote": "Bank Statement Converter is an independent tool and is not affiliated with any bank. Free conversions run entirely on your device; results are estimates of your statement's own data, not financial advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

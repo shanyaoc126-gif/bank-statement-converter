@@ -1,0 +1,58 @@
+{
+  "title": "About Bank Statement Converter – Free PDF to Excel & CSV",
+  "description": "What Bank Statement Converter is, how the browser-based PDF to Excel and CSV conversion works, who it is for, and how your statements stay private.",
+  "h1": "About Bank Statement Converter",
+  "heroText": "A free browser tool that turns PDF bank statements into Excel (XLSX) and CSV files you can open, sort and reconcile. Text-based statements convert entirely on your own device — the file never leaves it.",
+  "ctas": [
+    {
+      "label": "Convert a statement now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-tool-is",
+      "title": "What this tool is",
+      "body": "Bank Statement Converter is a free browser tool that reads a PDF bank statement and turns it into an Excel (XLSX) or CSV spreadsheet: one row per transaction, with dates, descriptions and amounts in separate columns. For text-based statements, every step of the conversion runs in your own browser. The PDF is opened, parsed and rebuilt as a spreadsheet on your device, and the file never leaves it."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, and no sign-up is needed for the free conversion.",
+      "steps": [
+        {
+          "title": "Pick your statement PDF",
+          "body": "Upload or select the statement file from your computer, or drop it onto the converter."
+        },
+        {
+          "title": "Review the transactions",
+          "body": "The tool reads the pages in order and shows the transactions it detected, so you can check the rows before you take them away."
+        },
+        {
+          "title": "Download the spreadsheet",
+          "body": "Save the result as an Excel (XLSX) or CSV file and open it in the spreadsheet program you already use."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "Anyone who receives statements as PDFs and needs the numbers in a spreadsheet: accountants and bookkeepers closing a set of books, freelancers and small businesses matching transactions against their own records, and anyone who has been retyping statement rows by hand. If you reconcile statements at month end, the converter does the retyping so you can go straight to the checking."
+    },
+    {
+      "id": "your-privacy",
+      "title": "Your privacy",
+      "body": "Your statements are processed for one purpose only: to produce the conversion result you asked for. Free conversions run on your own device, so the statement itself is never uploaded anywhere — nothing is sent to a server, stored or looked at. See the [privacy policy](/privacy/) for the full details of how files are handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Bank Statement Converter",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}
