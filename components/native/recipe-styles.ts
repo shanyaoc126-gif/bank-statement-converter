@@ -171,6 +171,8 @@ button.ss-secondary:active { background: #DFEAF2; }
   padding: 10px 6px; cursor: pointer; border-radius: 6px;
 }
 .ss-quiet:hover { color: var(--primary-hover); }
+.ss-quiet:disabled { color: #7E96A9; cursor: not-allowed; text-decoration: none; }
+.ss-sample-btn { align-self: flex-start; }
 
 /* Tool card */
 .ss-tool { background: var(--surface); color: var(--desk-body); border: 1px solid #2C4E6B; border-radius: var(--radius); }
@@ -234,6 +236,11 @@ table.ss-table { width: 100%; border-collapse: separate; border-spacing: 0; font
 }
 .ss-table th.num { text-align: right; }
 .ss-table td { border-top: 1px solid #E4EBF1; padding: 1px 4px; vertical-align: top; }
+.ss-table tr.is-suspect { background: #FBF3E1; }
+.ss-table tr.is-suspect .ss-cell:hover { background: #F3E8CD; }
+.ss-table tr.is-break { background: #F9E7E2; }
+.ss-table tr.is-break .ss-cell:hover { background: #F2DCD4; }
+.ss-break-note { color: #7E2716; }
 .ss-cell {
   width: 100%; min-width: 0; border: none; background: transparent; color: var(--desk-body);
   font: inherit; padding: 6px; border-radius: 6px;

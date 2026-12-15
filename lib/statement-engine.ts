@@ -11,6 +11,7 @@ export type StatementRow = {
   description: string;
   amount: number; // signed: debits negative, credits positive
   balance: number | null; // the statement's own running balance, when printed
+  suspicious?: boolean; // the PDF carried no sign for this amount; a debit was assumed
 };
 
 export type StatementModel = {
@@ -19,6 +20,7 @@ export type StatementModel = {
   hasBalance: boolean;
   chainOk: boolean | null; // do the rows reconcile with the printed balance column?
   chainError: number | null; // expected minus stated closing balance, when off
+  chainBreakIndex: number | null; // the row whose printed balance first stops matching
   totalDebits: number; // negative sum
   totalCredits: number; // positive sum
   netChange: number;
@@ -189,10 +191,17 @@ export function parseStatementLines(pages: string[][]): StatementModel {
       const rest = date ? line.slice(0, date.start) + " " + line.slice(date.end) : line;
       const amounts = findAmounts(rest);
 
-      if (!date && amounts.length === 0) {
+      if (!date) {
         if (HEADER_RE.test(line)) continue;
-        // Wrapped description text under the previous row.
-        if (pageRowIndex >= 0 && line.length <= 64 && !/[$£€]\s?\d/.test(line) && rows[pageRowIndex].description.length <= 80) {
+        // Wrapped description text under the previous row. Reference digits
+        // (order ids, check numbers) ride along; printed money does not.
+        if (
+          pageRowIndex >= 0 &&
+          line.length <= 64 &&
+          rows[pageRowIndex].description.length <= 80 &&
+          !/\d[,\d]*\.\d{2}\b/.test(line) &&
+          /[A-Za-z]{2}/.test(line)
+        ) {
           rows[pageRowIndex].description = trimDescription(rows[pageRowIndex].description + " " + line);
         }
         continue;
@@ -208,7 +217,13 @@ export function parseStatementLines(pages: string[][]): StatementModel {
   }
 
   const signAmbiguous = rows.filter((row) => row.unsigned).length;
-  const plain: StatementRow[] = rows.map(({ date, description, amount, balance }) => ({ date, description, amount, balance }));
+  const plain: StatementRow[] = rows.map(({ date, description, amount, balance, unsigned }) => ({
+    date,
+    description,
+    amount,
+    balance,
+    suspicious: unsigned,
+  }));
   return finalize(plain, pages.length, signAmbiguous);
 }
 
@@ -217,7 +232,7 @@ function round2(value: number): number {
 }
 
 /** Totals and the balance-chain verdict, recomputed from the rows as they are now. */
-export function recalcTotals(rows: StatementRow[]): Pick<StatementModel, "hasBalance" | "chainOk" | "chainError" | "totalDebits" | "totalCredits" | "netChange"> {
+export function recalcTotals(rows: StatementRow[]): Pick<StatementModel, "hasBalance" | "chainOk" | "chainError" | "chainBreakIndex" | "totalDebits" | "totalCredits" | "netChange"> {
   let totalDebits = 0;
   let totalCredits = 0;
   for (const row of rows) {
@@ -227,8 +242,11 @@ export function recalcTotals(rows: StatementRow[]): Pick<StatementModel, "hasBal
   const balanceIndexes = rows.map((row, index) => (row.balance != null ? index : -1)).filter((index) => index >= 0);
   let chainOk: boolean | null = null;
   let chainError: number | null = null;
+  let chainBreakIndex: number | null = null;
   if (balanceIndexes.length >= 2) {
-    let expected = rows[balanceIndexes[0]].balance! - rows[balanceIndexes[0]].amount;
+    // Statements print the balance AFTER each row, so the first stated balance
+    // already includes its row's amount. Seed there and check every later row.
+    let expected = rows[balanceIndexes[0]].balance!;
     chainOk = true;
     for (let i = balanceIndexes[0] + 1; i < rows.length; i++) {
       expected += rows[i].amount;
@@ -237,6 +255,7 @@ export function recalcTotals(rows: StatementRow[]): Pick<StatementModel, "hasBal
         if (Math.abs(expected - stated) > 0.011) {
           chainOk = false;
           chainError = expected - stated;
+          if (chainBreakIndex == null) chainBreakIndex = i; // point at the first row that breaks
         }
         expected = stated; // trust the statement's own figure and carry on
       }
@@ -247,6 +266,7 @@ export function recalcTotals(rows: StatementRow[]): Pick<StatementModel, "hasBal
     hasBalance: balanceIndexes.length >= 1,
     chainOk,
     chainError,
+    chainBreakIndex,
     totalDebits: round2(totalDebits),
     totalCredits: round2(totalCredits),
     netChange: round2(totalDebits + totalCredits),
@@ -321,4 +341,34 @@ export function rowsToXlsx(rows: StatementRow[], includeBalance: boolean, sheetN
     "xl/worksheets/sheet1.xml": encoder.encode(sheet),
   };
   return zipSync(files, { level: 6 });
+}
+
+/** A text item as pdf.js reports it in getTextContent(). */
+export type PdfTextItem = { str?: string; transform?: number[]; width?: number };
+
+/** Assemble the visual text lines of one page from pdf.js text items. */
+export function linesFromItems(items: PdfTextItem[]): string[] {
+  const lines = new Map<number, { x: number; w: number; str: string }[]>();
+  for (const item of items) {
+    if (!item || typeof item.str !== "string" || !item.str) continue;
+    const y = Math.round((item.transform?.[5] ?? 0) / 2) * 2;
+    const list = lines.get(y) ?? [];
+    list.push({ x: item.transform?.[4] ?? 0, w: item.width ?? 0, str: item.str });
+    lines.set(y, list);
+  }
+  const ys = [...lines.keys()].sort((a, b) => b - a);
+  const out: string[] = [];
+  for (const y of ys) {
+    const parts = (lines.get(y) ?? []).sort((a, b) => a.x - b.x);
+    let line = "";
+    let previousEnd = Number.NEGATIVE_INFINITY;
+    for (const part of parts) {
+      if (line && part.x - previousEnd > 1.2) line += " ";
+      line += part.str;
+      previousEnd = part.x + part.w;
+    }
+    const trimmed = line.trim();
+    if (trimmed) out.push(trimmed);
+  }
+  return out;
 }

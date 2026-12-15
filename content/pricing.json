@@ -142,7 +142,7 @@
     },
     {
       "question": "Is the free tool limited in any way?",
-      "answer": "Its only limit is the kind of PDF: text-based statements convert freely, scanned pages need the cloud and are what the paid plans sell. There is no account and no daily count on the browser path."
+      "answer": "Two limits, both about the file: it must be a text-based PDF (scanned pages need the cloud and are what the paid plans sell), and it can hold up to 100 pages. There is no account and no daily count on the browser path."
     }
   ],
   "schema": {

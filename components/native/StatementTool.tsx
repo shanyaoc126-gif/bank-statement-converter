@@ -4,10 +4,12 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage, formatNumber } from "@/lib/ui-strings";
 import {
+  linesFromItems,
   parseStatementLines,
   recalcTotals,
   rowsToCsv,
   rowsToXlsx,
+  type PdfTextItem,
   type StatementRow,
 } from "@/lib/statement-engine";
 
@@ -19,8 +21,7 @@ import {
 
 type RunState = "empty" | "ready" | "working" | "success" | "error";
 type ToolError = { code: string; message: string; link?: { label: string; href: string } };
-type EditRow = { id: number; date: string; description: string; amountText: string; balance: number | null };
-type PdfTextItem = { str?: string; transform?: number[]; width?: number };
+type EditRow = { id: number; date: string; description: string; amountText: string; balance: number | null; suspicious: boolean };
 
 const MAX_BYTES = 50 * 1024 * 1024;
 
@@ -34,6 +35,8 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
   const [signAmbiguous, setSignAmbiguous] = useState(0);
   const [includeBalance, setIncludeBalance] = useState(true);
   const [dragOver, setDragOver] = useState(false);
+  const [isSample, setIsSample] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
   const bytesRef = useRef<ArrayBuffer | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -52,6 +55,8 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     return { ...recalcTotals(model), pages };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editRows, pages]);
+
+  const liveSuspects = editRows.reduce((n, row) => n + (row.suspicious ? 1 : 0), 0);
 
   const fmtPlain = (value: number) =>
     formatNumber(Math.abs(value), "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -72,6 +77,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     setEditRows([]);
     setPages(0);
     setSignAmbiguous(0);
+    setIsSample(false);
     setError(null);
     setProgress({ stage: "read", done: 0, total: 1, rows: 0 });
     setState("empty");
@@ -95,15 +101,16 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     setEditRows([]);
     setPages(0);
     setSignAmbiguous(0);
+    setIsSample(false);
     setState("ready");
   }, [fail, t]);
 
-  const convert = useCallback(async () => {
-    if (state === "empty" || (state === "error" && !bytesRef.current)) {
-      inputRef.current?.focus();
+  const convert = useCallback(async (autoRun = false) => {
+    if (state === "working") return;
+    if (!bytesRef.current) {
+      if (!autoRun) inputRef.current?.focus();
       return;
     }
-    if (state === "working" || !bytesRef.current) return;
     setState("working");
     setError(null);
     setProgress({ stage: "read", done: 0, total: 1, rows: 0 });
@@ -120,6 +127,11 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
       });
       const doc = await task.promise;
       const total = doc.numPages;
+      if (total > 100) {
+        task.destroy();
+        fail("too_many_pages", formatMessage(t.errTooManyPages, { n: total }), { label: t.plansLink, href: "/pricing/" });
+        return;
+      }
       const pageLines: string[][] = [];
       for (let p = 1; p <= total; p += 1) {
         const page = await doc.getPage(p);
@@ -150,6 +162,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
         description: row.description,
         amountText: row.amount.toFixed(2),
         balance: row.balance,
+        suspicious: row.suspicious ?? false,
       })));
       setState("success");
       task.destroy();
@@ -164,8 +177,27 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
   }, [fail, state, t]);
 
   const updateCell = useCallback((id: number, field: "date" | "description" | "amount", value: string) => {
-    setEditRows((rows) => rows.map((row) => (row.id === id ? { ...row, [field]: value } : row)));
+    setEditRows((rows) =>
+      rows.map((row) => (row.id === id ? { ...row, [field]: value, ...(field === "amount" ? { suspicious: false } : null) } : row))
+    );
   }, []);
+
+  const loadSample = useCallback(async () => {
+    if (sampleBusy || state === "working") return;
+    setSampleBusy(true);
+    try {
+      const res = await fetch("/samples/sample-checking-statement.pdf");
+      if (!res.ok) throw new Error("sample fetch failed");
+      const sampleFile = new File([await res.arrayBuffer()], "sample-checking-statement.pdf", { type: "application/pdf" });
+      await acceptFile(sampleFile);
+      setIsSample(true);
+      await convert(true);
+    } catch {
+      fail("sample_failed", t.errGeneric, { label: t.genericLink, href: "/contact/" });
+    } finally {
+      setSampleBusy(false);
+    }
+  }, [acceptFile, convert, fail, sampleBusy, state, t]);
 
   const download = useCallback(async (format: "xlsx" | "csv") => {
     if (!editRows.length) return;
@@ -284,7 +316,13 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
             )}
           </div>
 
-          {state === "ready" ? <p className="ss-file-hint ss-ready-hint">{t.chosenReady}</p> : null}
+          {!file ? (
+            <button type="button" className="ss-quiet ss-sample-btn" disabled={sampleBusy} onClick={() => void loadSample()}>
+              {sampleBusy ? t.trySampleBusy : t.trySample}
+            </button>
+          ) : null}
+
+          {state === "ready" ? <p className="ss-file-hint ss-ready-hint">{isSample ? t.sampleNote : t.chosenReady}</p> : null}
 
           {state === "working" ? (
             <div className="ss-progress" role="status">
@@ -320,8 +358,11 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
                 <div><span>{t.netLabel}</span><b>{recon.netChange < 0 ? "-" : "+"}{fmtPlain(recon.netChange)}</b></div>
                 {seal}
               </div>
-              {signAmbiguous > 0 ? (
-                <p className="ss-export-hint">{formatMessage(t.signNote, { n: signAmbiguous })}</p>
+              {liveSuspects > 0 ? (
+                <p className="ss-export-hint">{formatMessage(t.signNote, { n: liveSuspects })}</p>
+              ) : null}
+              {recon.hasBalance && !recon.chainOk && recon.chainBreakIndex != null ? (
+                <p className="ss-export-hint ss-break-note">{formatMessage(t.rowBreakNote, { n: recon.chainBreakIndex + 1 })}</p>
               ) : null}
               <div className="ss-tablewrap" tabIndex={0} role="region" aria-label={t.tableCaption}>
                 <table className="ss-table">
@@ -335,8 +376,9 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
                   <tbody>
                     {editRows.map((row, index) => {
                       const amount = amountOf(row);
+                      const isBreak = recon.chainBreakIndex === index;
                       return (
-                        <tr key={row.id}>
+                        <tr key={row.id} className={row.suspicious ? "is-suspect" : isBreak ? "is-break" : undefined}>
                           <td>
                             <input
                               className="ss-cell"
@@ -358,7 +400,10 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
                               className="ss-cell num"
                               inputMode="decimal"
                               value={row.amountText}
-                              aria-label={formatMessage(t.rowAmountAria, { n: index + 1 })}
+                              aria-label={formatMessage(
+                                isBreak ? t.rowBreakAria : row.suspicious ? t.rowSuspectAria : t.rowAmountAria,
+                                { n: index + 1 }
+                              )}
                               onChange={(e) => updateCell(row.id, "amount", e.target.value)}
                             />
                           </td>
@@ -412,30 +457,4 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
       </details>
     </section>
   );
-}
-
-function linesFromItems(items: PdfTextItem[]): string[] {
-  const lines = new Map<number, { x: number; w: number; str: string }[]>();
-  for (const item of items) {
-    if (!item || typeof item.str !== "string" || !item.str) continue;
-    const y = Math.round((item.transform?.[5] ?? 0) / 2) * 2;
-    const list = lines.get(y) ?? [];
-    list.push({ x: item.transform?.[4] ?? 0, w: item.width ?? 0, str: item.str });
-    lines.set(y, list);
-  }
-  const ys = [...lines.keys()].sort((a, b) => b - a);
-  const out: string[] = [];
-  for (const y of ys) {
-    const parts = (lines.get(y) ?? []).sort((a, b) => a.x - b.x);
-    let line = "";
-    let previousEnd = Number.NEGATIVE_INFINITY;
-    for (const part of parts) {
-      if (line && part.x - previousEnd > 1.2) line += " ";
-      line += part.str;
-      previousEnd = part.x + part.w;
-    }
-    const trimmed = line.trim();
-    if (trimmed) out.push(trimmed);
-  }
-  return out;
 }

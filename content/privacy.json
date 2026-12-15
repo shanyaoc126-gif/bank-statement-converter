@@ -14,7 +14,7 @@
     {
       "id": "free-use",
       "title": "Free use: your file stays on your device",
-      "body": "The free converter runs entirely in your browser. When you convert bank statement pages for free, the file is processed on your own device and is never uploaded to us. Closing the tab leaves nothing with us: no file, no copy, no account, because free to use means no sign up and no data collected about you.",
+      "body": "The free converter runs entirely in your browser. When you convert bank statement pages for free, the file is processed on your own device and is never uploaded to us. Closing the tab leaves nothing with us: no file, no copy, no account, because free to use means no sign up and no data collected about you. You can verify it yourself: with your browser's network inspector open, a free conversion sends no request that carries your file — the parser runs on the page you are reading.",
       "items": [
         {
           "title": "No upload",

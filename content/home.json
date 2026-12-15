@@ -2,7 +2,7 @@
   "title": "Bank Statement Converter – Free PDF to Excel & CSV",
   "description": "Convert a PDF bank statement to Excel or a CSV file in your browser. No upload, no sign-up, free for text-based statements. Scanned pages run in the cloud on paid plans.",
   "h1": "Bank Statement Converter",
-  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This tool runs entirely in your browser: drop in a statement and copy the result straight into Excel, or export a CSV file for your accounting software. Text-based PDFs convert free, with no sign-up and no cap on how many you run on your own device. Scanned statements need the cloud, and the paid plans cover those.",
+  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This tool runs entirely in your browser: drop in a statement and copy the result straight into Excel, or export a CSV file for your accounting software. Text-based PDFs convert free, with no sign-up and no cap on how many you run on your own device (files up to 100 pages). Scanned statements need the cloud, and the paid plans cover those.",
   "ctas": [
     {
       "label": "Convert a statement now",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Check the transaction list",
-          "body": "The tool reads the statement pages and lays out every transaction with its date, description and amount, so you can eyeball it before you export."
+          "body": "The tool reads the statement pages and lays out every transaction with its date, description and amount, and checks the running balance as it goes: when a row breaks the balance chain, the tool flags it in red. Every amount is an editable cell, so you can fix a misread digit and the check recalculates at once."
         },
         {
           "title": "Export to Excel or CSV",
-          "body": "Download the result as a CSV file or copy it straight into Excel and your accounting software."
+          "body": "Download the result as an Excel workbook (.xlsx) or a CSV file, or copy the rows straight into Excel and your accounting software."
         }
       ]
     },
@@ -65,7 +65,7 @@
         },
         {
           "title": "Paid, in the cloud",
-          "body": "Scanned pages need recognition models that run on our server. On a paid plan, those pages are sent to the site's server, processed and not kept after the job. Details in the [privacy policy](/privacy/) and [terms](/terms/); cookie use is described in the [cookie notice](/cookies/)."
+          "body": "Scanned pages need recognition models that run on our server. On a paid plan, those pages are sent to the site's server for recognition; how long they are kept follows the retention switch described in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off. Also in [terms](/terms/); cookie use is described in the [cookie notice](/cookies/)."
         }
       ]
     },
@@ -81,7 +81,7 @@
       "items": [
         {
           "title": "Text-based PDFs",
-          "body": "Statements with selectable text parse well, including common bank layouts. If a page comes out wrong, [tell us which bank and we will look](/contact/)."
+          "body": "Statements with selectable text parse well, including common bank layouts. Rows the parser is unsure about, such as an ambiguous debit or credit sign, are highlighted for a quick check, and if a page comes out wrong, [tell us which bank and we will look](/contact/)."
         },
         {
           "title": "Scanned or photographed pages",
@@ -89,7 +89,7 @@
         },
         {
           "title": "Multi-page statements",
-          "body": "Long statements are fine: each of the statement pages is read in order and merged into one transaction list."
+          "body": "Long statements are fine: files up to 100 pages are read page by page, in order, and merged into one transaction list."
         }
       ],
       "table": {
@@ -104,7 +104,7 @@
             "cells": [
               "Text-based PDF",
               "Your browser",
-              "Free, no cap, no sign-up"
+              "Free, no cap (files up to 100 pages), no sign-up"
             ],
             "status": "working"
           },
@@ -143,15 +143,19 @@
   "faq": [
     {
       "question": "Is this bank statement converter really free?",
-      "answer": "Yes for text-based PDFs. The conversion runs in your browser, costs the site nothing, so there is no sign-up, no daily count and no page cap. Scanned statements need server-side recognition, and those pages are metered on the paid plans."
+      "answer": "Yes for text-based PDFs. The conversion runs in your browser, costs the site nothing, so there is no sign-up, no daily count, and no cap on how many files you run — each file can hold up to 100 pages. Scanned statements need server-side recognition, and those pages are metered on the paid plans."
+    },
+    {
+      "question": "Can I try it without my own file?",
+      "answer": "Yes. The Try a sample button on the tool loads a real text-based bank statement PDF and converts it in your browser with the same parser your own file goes through. It is labelled as a sample, and nothing is uploaded — the sample runs on your device like everything else on the free path."
     },
     {
       "question": "Is my bank statement uploaded?",
-      "answer": "Not on the free path. Text-based statements are parsed entirely on your device and the file never leaves it. Scanned pages are the exception: recognition runs on the site's server, so those pages are uploaded and processed there, then not kept."
+      "answer": "Not on the free path. Text-based statements are parsed entirely on your device and the file never leaves it. Scanned pages are the exception: recognition runs on the site's server, so those pages are uploaded and processed there, and how long they are kept follows the retention switch in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off."
     },
     {
       "question": "How do I get the result into Excel?",
-      "answer": "Export the transaction list as a CSV file and open it in Excel, or copy the rows straight from the preview into a spreadsheet or your accounting software. Dates, descriptions and amounts come out in separate columns."
+      "answer": "Three ways, all free: download an Excel workbook (.xlsx), download a CSV file your accounting software can import, or copy the rows straight from the preview into a spreadsheet. Dates, descriptions, amounts and — when the statement has them — running balances come out in separate columns."
     },
     {
       "question": "Which banks are supported?",
@@ -160,6 +164,10 @@
     {
       "question": "What does a paid plan add?",
       "answer": "Two things the browser cannot do: reading scanned or photographed statement pages, and an AI review pass that flags rows worth double-checking before you export. See the plans on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "What happens when a statement fails to convert?",
+      "answer": "You always get a reason, not an error code. A statement with no text layer — a scan or a photo — is refused with a pointer to the paid cloud plans that read scanned pages. If a text-based statement parses but comes out wrong, write to us with the bank's name and what you saw, and we will look at that layout."
     },
     {
       "question": "What if I paid and want my money back?",
@@ -189,7 +197,7 @@
             "name": "Is this bank statement converter really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes for text-based PDFs: the conversion runs in your browser with no sign-up and no page cap. Scanned statements are metered on the paid plans."
+              "text": "Yes for text-based PDFs: the conversion runs in your browser with no sign-up and no cap on how many files (up to 100 pages each). Scanned statements are metered on the paid plans."
             }
           },
           {
@@ -197,7 +205,7 @@
             "name": "Is my bank statement uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on the free path. Scanned pages run on the site's server and are not kept after the job."
+              "text": "Not on the free path. Scanned pages run on the site's server; the privacy policy's retention switch decides whether they are kept for at most 7 days or deleted after the job."
             }
           },
           {

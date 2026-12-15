@@ -21,6 +21,9 @@ const primary = {
   dropAria: "Bank statement PDF",
   chosenReady: "Ready to convert. Nothing is uploaded — parsing runs on your device.",
   remove: "Remove",
+  trySample: "Try a sample statement",
+  trySampleBusy: "Loading sample…",
+  sampleNote: "This is the converter's own sample file, marked as an example — not your data.",
   resetLabel: "Convert another statement",
 
   // tool: the convert action
@@ -55,6 +58,9 @@ const primary = {
   rowDescriptionAria: "Description of row {n}",
   rowAmountAria: "Amount of row {n}",
   signNote: "{n} amounts carried no sign in the PDF and were read as debits — check them before you export.",
+  rowSuspectAria: "Amount of row {n}: the PDF carried no sign here — check whether it is a debit",
+  rowBreakAria: "Amount of row {n}: the printed balance stops matching here",
+  rowBreakNote: "Row {n}'s printed balance does not match the amounts above it — fix the amount and the check re-runs.",
   resultAnnounce: "Conversion finished: {tx} transactions on {pages} pages.",
 
   // tool: exports and options
@@ -70,6 +76,8 @@ const primary = {
   errEncrypted: "This PDF is password-protected. Remove the password from the file, then convert it here.",
   errNoText: "This PDF has no text layer, so it is likely a scan. The browser tool needs selectable text to read transactions.",
   scannedLink: "See the plans for scanned statements",
+  errTooManyPages: "This statement has {n} pages. The free browser tool converts files up to 100 pages a file — split the PDF, or see the plans for larger files.",
+  plansLink: "See the plans for larger files",
   errParse: "No transaction rows were found in this PDF. Its layout may be one the parser does not support yet.",
   parseLink: "Tell us which bank and we will check it",
   errGeneric: "Something went wrong while reading this PDF. Try again.",
