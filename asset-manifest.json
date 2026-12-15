@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/entities/text-based-pdf.svg",
+    "/images/entities/scanned-or-photographed-pdf.svg",
+    "/images/entities/csv-or-excel-output.svg",
+    "/images/entities/price.svg",
+    "/images/entities/yearly-option.svg",
+    "/images/entities/browser-conversion-text-pdfs.svg",
+    "/images/entities/cloud-pages-a-month.svg",
+    "/images/entities/scanned-statement-reading.svg",
+    "/images/entities/ai-review-pass.svg",
+    "/images/entities/sign-up-needed.svg"
+  ],
+  "missing": []
+}

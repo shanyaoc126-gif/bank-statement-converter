@@ -1,0 +1,69 @@
+{
+  "title": "Privacy Policy – Bank Statement Converter",
+  "description": "How Bank Statement Converter handles your files: free conversions run on your device and never upload your statement; paid cloud pages send input only to produce your result.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Convert a statement",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-use",
+      "title": "Free use: your file stays on your device",
+      "body": "The free converter runs entirely in your browser. When you convert bank statement pages for free, the file is processed on your own device and is never uploaded to us. Closing the tab leaves nothing with us: no file, no copy, no account, because free to use means no sign up and no data collected about you.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "Free conversions never send your statement or its contents to our servers."
+        },
+        {
+          "title": "No account",
+          "body": "The free path needs no email, no name and no sign-in."
+        }
+      ]
+    },
+    {
+      "id": "cloud-use",
+      "title": "Paid cloud conversions",
+      "body": "Pages converted on a paid plan run on our server, because scanned pdf files and large batches need more power than a browser has. When you use that lane, the pages of the statement you submit are sent to our server, used to produce your result, and not shared with anyone. We do not build profiles from converted statements and do not use their contents for any other purpose.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "Only the statement pages you submit for that conversion."
+        },
+        {
+          "title": "What is not",
+          "body": "We do not sell statement data or share it with third parties."
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments and accounts",
+      "body": "Paid plans are bought through Stripe, which handles the card details; we receive only the records a purchase needs, such as the plan, the date and the amount. An account exists only after a purchase: there is no sign-up step before you first use the tool. If you want a purchase record deleted, write through the form on the [contact page](/contact/) and say which purchase it was."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "We keep cookies to what the site needs to work and to process payments; details are on the [cookie page](/cookies/). We run no advertising trackers."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}

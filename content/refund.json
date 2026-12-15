@@ -1,0 +1,49 @@
+{
+  "title": "Refund Policy – Bank Statement Converter",
+  "description": "Subscriptions cancel anytime and stay active to the end of the paid period; page packs never expire; a failed conversion we cannot fix is refunded.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to ask for a refund",
+      "body": "Write through the form on the [contact page](/contact/) within 14 days of the charge, and include the date, the amount and what went wrong. We answer every request, and a refund goes back to the card you paid with."
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "A purchase is refunded when the service did not do what this site says it does for you: a statement page that fails to convert and stays broken after we have tried, or a charge made in error. The tool is built to convert bank statement files honestly; if a scanned pdf or an unusual layout defeats it and we cannot put it right, you do not keep a charge for pages you could not use.",
+      "items": [
+        {
+          "title": "Failed conversions",
+          "body": "Pages that will not convert, even after our fix, are refunded."
+        },
+        {
+          "title": "Charges in error",
+          "body": "A double charge or a wrong plan is corrected and refunded."
+        }
+      ]
+    },
+    {
+      "id": "when-we-do-not",
+      "title": "When we do not refund",
+      "body": "A plan that was used as described is not refunded because you changed your mind, and allowances already consumed stay consumed. Subscriptions you cancel run to the end of the paid period; one-time page packs never expire, so an unused pack keeps its value and there is nothing to lose by finishing it first. Before buying, the [pricing page](/pricing/) lists every price and allowance so you know what you are paying for, and the free converter lets you try the core job with no sign up."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Terms of Service – Bank Statement Converter",
+  "description": "The terms for using Bank Statement Converter: what the service does, what you may convert, and the limits of our responsibility.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Convert a statement",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Bank Statement Converter turns bank and card statement pages into a structured transaction list you can open as a csv file or an excel spreadsheet. Free conversions run in your browser on your device; pages converted on a paid plan are processed on our server. The service converts documents you provide; it does not create, edit or fill in statements."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may convert",
+      "body": "Convert only statements you have the right to read: your own accounts, or a client's with their permission. Using the converter on a document you are not entitled to, or presenting an altered document as a genuine statement from a bank, is not allowed and may be unlawful where you are."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "Accuracy and availability",
+      "body": "We work to parse statements accurately, but a pdf to csv conversion depends on how each bank lays out its pages, and scanned pdf files in particular can resist clean extraction. Check the output before you rely on it, especially numbers that feed accounting or tax work. If a file converts badly, tell us through the [contact form](/contact/) and we will fix what we can; the service itself is provided as is, without a promise that every file converts or that the site is available without interruption."
+    },
+    {
+      "id": "plans",
+      "title": "Plans, allowances and cancellation",
+      "body": "Paid plans give a monthly page allowance as listed on the [pricing page](/pricing/); unused allowances do not roll over. Subscriptions renew until you cancel, and cancelling keeps your access to the end of the paid period. One-time page packs never expire. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "liability",
+      "title": "Limits of responsibility",
+      "body": "To the extent the law allows, we are not liable for losses that come from relying on a conversion, from data you lose on your own device, or from the site being unavailable. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes, and the current version is always the one on this page. Continued use after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}

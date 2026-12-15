@@ -1,0 +1,1114 @@
+{
+  "title": "Bank Statement Converter – Free PDF to Excel & CSV",
+  "description": "Convert a bank statement PDF to Excel or CSV right in your browser. Free, no sign-up, and your file never leaves your device.",
+  "brandName": "Bank Statement Converter",
+  "domain": "bank-statement-converter.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Bank Statement Converter – Free PDF to Excel & CSV",
+      "description": "Convert a PDF bank statement to Excel or a CSV file in your browser. No upload, no sign-up, free for text-based statements. Scanned pages run in the cloud on paid plans.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "1df02f4a8bf779460e34e91123d95533520d2762c5cf0f8fa2a5c1e1651a2ec0",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:04c6c881844e11eee541512ece7edb8459e7c5ee8c8c1963784d54ca8f3de053",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Bank Statement Converter",
+      "description": "Free browser conversion for text-based statements; paid cloud plans from $9 a month for scanned pages, AI review and a monthly page allowance. One-time packs available.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a02eaba051b1ec98d0713349b863517f75dd3befcf13d5552c2219bc21be7c1d",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:90a82744712541e7915084d091f1c62d0cd667b372144b034cd47c33a6bdf782",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Bank Statement Converter",
+      "description": "Report a conversion error, suggest a format, or ask about a plan. Write through the form and tell us what you put in and what you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e0f3f8d7a415e011b4f122d99b9eb75380acee57a7f6b8304047f1df4d3bf4aa",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:811e3df7ddbde7bc8006fa29091c54efe4480f3628dc0c1967414fe1eb82584b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Bank Statement Converter",
+      "description": "How Bank Statement Converter handles your files: free conversions run on your device and never upload your statement; paid cloud pages send input only to produce your result.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1bb1d346cb4d1006e652806d10dc392b632352609ac2e2a82c69b96359ed313e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0a3a5389227c08315a67609d31373f8a540feae1dcbef1ce162f8b1ae470a337",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Bank Statement Converter",
+      "description": "The terms for using Bank Statement Converter: what the service does, what you may convert, and the limits of our responsibility.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6e6f0ad1314e6173b1e420ffcd6b2beafab55072b86b970e1bda549247517f19",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4e77d51f0a3f37d05fb35216c7ce14ea9a0f55cca0afdd45c1569bfc6b028fff",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Bank Statement Converter",
+      "description": "Which cookies Bank Statement Converter sets: the ones the site and checkout need to work, and none for advertising.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Bank Statement Converter",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7cf36167e6360185813f000468ed6bee404e0453a7591f5c716a1ba4a898daa7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b3b54da14b5a9b3b41472b582713387105aa34a4a46e65c64fb604c50da9f1b9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Bank Statement Converter",
+      "description": "Subscriptions cancel anytime and stay active to the end of the paid period; page packs never expire; a failed conversion we cannot fix is refunded.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Bank Statement Converter",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "31ef835b971637d6036df90b4570ca4fc6583a9c7d6a29c306c2c689f7abc977",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9b26f8c5d3ee7bca2972fd20460e5ce79ffc29f147c2230949747ffa57fd3270",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0d2436",
+    "surface": "#ffffff",
+    "text": "#14283a",
+    "accent": "#e8a93c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A document desk: every page is a light document laid on the",
+    "navigationModel": "A slim white header row: mark and name left, Home / Pricing",
+    "heroComposition": "One committed navy field holds only the one-line white tool",
+    "radiusFamily": "Two radii: 14px cards and panels, 8px controls and buttons;",
+    "buttonGeometry": "Rectangular controls, 8px corners, 44px minimum height; one",
+    "surfaceTreatment": "Flat fills one tone apart; the white desk card floats on the",
+    "backgroundTexture": "None. The navy field is flat; the only recurring drawn eleme",
+    "dataDisplay": "Transactions as a bordered ledger table with right-aligned a",
+    "iconLanguage": "Plain 2px line marks only where a control needs one (upload",
+    "sectionSequence": [
+      "tool-first",
+      "how-it-works",
+      "who-it-is-for",
+      "privacy-trust-band",
+      "free-vs-paid-comparison",
+      "limits",
+      "closing-action-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "the reconciliation bar's cells light one by one on success",
+      "the progress line's stage chips tick off as stages finish",
+      "controls answer in 150ms ease"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#0d2436",
+      "surface": "#ffffff",
+      "text": "#14283a",
+      "accent": "#e8a93c",
+      "secondary": "#2e6b4f",
+      "gradient": {
+        "angle": 165,
+        "from": "#273437",
+        "to": "#4f4c38"
+      },
+      "font": "'Public Sans', 'Segoe UI', sans-serif",
+      "headingFont": "'Albert Sans', 'Segoe UI', sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "One white reconciliation-desk card: input part left, result"
+    },
+    "aestheticDirection": "ledger navy & the reconciliation seal",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.2,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your statement never leaves your desk.",
+      "lede": "Convert a PDF bank statement to Excel or CSV in your browser — free, no sign-up, nothing uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "deep ledger-navy band holding only the one-line white tool t",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one large white reconciliation-desk card on the navy field:",
+          "capability": "convert-statement",
+          "motion": "on success the reconciliation bar's cells light one by one,"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "one wide original ledger illustration set to the column with",
+                  "source": "who-for"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "who-for"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "three plainly numbered desk actions",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "the privacy paragraph set as the page's one tinted trust ban",
+          "source": "privacy"
+        },
+        {
+          "type": "table",
+          "variant": "two-column comparison tinting the free column",
+          "source": "compare-free",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action whose label uses the tool's own verb, lin",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "short navy band: one headline line and the monthly/annual to",
+                    "source": "plans",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side on white desk cards, the recommended",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "feature comparison table grouping rows under small headings,",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "wrong-results"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "features"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "free-use"
+              },
+              {
+                "type": "prose",
+                "source": "cloud-use"
+              },
+              {
+                "type": "prose",
+                "source": "payments"
+              },
+              {
+                "type": "prose",
+                "source": "cookies"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "service"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "no-guarantee"
+              },
+              {
+                "type": "prose",
+                "source": "plans"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-set"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-do-not-set"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-to-request"
+              },
+              {
+                "type": "prose",
+                "source": "when-we-refund"
+              },
+              {
+                "type": "prose",
+                "source": "when-we-do-not"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "deep ledger-navy band holding only the one-line white tool t",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large white reconciliation-desk card on the navy field:",
+            "capability": "convert-statement",
+            "motion": "on success the reconciliation bar's cells light one by one,"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "one wide original ledger illustration set to the column with",
+                    "source": "who-for"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three plainly numbered desk actions",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "the privacy paragraph set as the page's one tinted trust ban",
+            "source": "privacy"
+          },
+          {
+            "type": "table",
+            "variant": "two-column comparison tinting the free column",
+            "source": "compare-free",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action whose label uses the tool's own verb, lin",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a message to the site owner",
+      "summary": "Tidy and submit the contact form's message text through the site's own contact endpoint.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes only to the site owner's monitored inbox.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "What happened and what you expected",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "The form shows its fields and the Send button.",
+        "working": "The button says Sending and the status line waits.",
+        "success": "The status line confirms the message was sent.",
+        "error": "The status line names what went wrong and asks to email instead.",
+        "empty": "Not-ready state keeps the button's colour lowered with a hint naming the empty field."
+      },
+      "validation": [
+        {
+          "id": "email",
+          "rule": "must be a valid email address",
+          "message": "Add the email we should reply to."
+        },
+        {
+          "id": "message",
+          "rule": "must not be empty",
+          "message": "Tell us what happened and what you expected."
+        }
+      ],
+      "limits": {
+        "notes": "One message per submission; no attachments in v1."
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "convert-statement",
+      "title": "Convert a bank statement PDF",
+      "jtbd": "Parse the text layer of a bank statement PDF entirely in the visitor's browser into an editable transaction table (date, description, amount) with a reconciliation bar (pages, transactions, total debits, total credits, net change, Balanced)",
+      "inputs": [
+        {
+          "id": "statement",
+          "kind": "file",
+          "label": "Bank statement PDF",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "1-20 text-layer pages, monthly checking-account statement",
+            "content": "a bank statement saved as PDF"
+          }
+        }
+      ],
+      "output": {
+        "label": "Editable transaction table with reconciliation bar",
+        "description": "An editable table of parsed transactions, one row per transaction, above a reconciliation bar of totals; XLSX and CSV export buttons sit beside the table."
+      },
+      "acceptance": [
+        {
+          "id": "parses-text-layer",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "COFFEE SHOP"
+            },
+            {
+              "kind": "contains",
+              "value": "-4.50"
+            },
+            {
+              "kind": "contains",
+              "value": "01/02/2026"
+            }
+          ],
+          "files": {
+            "statement": {
+              "name": "checking-statement.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNjEyIDc5Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+ZW5kb2JqCjQgMCBvYmo8PC9MZW5ndGggNTY+PnN0cmVhbQpCVC9GMSAxMCBUZiA0MCA3MjAgVGQoMDEvMDIvMjAyNiBDT0ZGRUUgU0hPUCAtNC41MClUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmo8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2E+PmVuZG9iagp0cmFpbGVyPDwvU2l6ZSA2L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMAolJUVPRg=="
+            }
+          }
+        },
+        {
+          "id": "rejects-non-pdf",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "PDF"
+            }
+          ],
+          "files": {
+            "statement": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "dGhpcyBpcyBub3QgYSBwZGY="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free conversion runs entirely on the visitor's device and the statement file is never uploaded; only paid scanned-page jobs send input to the server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "c3f4c723dac88aae647c2ad51c0ca5b2f80f092cecdb83d073fde6436efaded9",
+  "assetPlan": [
+    {
+      "path": "/images/entities/text-based-pdf.svg",
+      "subject": "Text-based PDF",
+      "purpose": "",
+      "alt": "Text-based PDF",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Text-based PDF",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scanned-or-photographed-pdf.svg",
+      "subject": "Scanned or photographed PDF",
+      "purpose": "",
+      "alt": "Scanned or photographed PDF",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Scanned or photographed PDF",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/csv-or-excel-output.svg",
+      "subject": "CSV or Excel output",
+      "purpose": "",
+      "alt": "CSV or Excel output",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "CSV or Excel output",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/yearly-option.svg",
+      "subject": "Yearly option",
+      "purpose": "",
+      "alt": "Yearly option",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Yearly option",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/browser-conversion-text-pdfs.svg",
+      "subject": "Browser conversion, text PDFs",
+      "purpose": "",
+      "alt": "Browser conversion, text PDFs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Browser conversion, text PDFs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-pages-a-month.svg",
+      "subject": "Cloud pages a month",
+      "purpose": "",
+      "alt": "Cloud pages a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud pages a month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scanned-statement-reading.svg",
+      "subject": "Scanned statement reading",
+      "purpose": "",
+      "alt": "Scanned statement reading",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Scanned statement reading",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ai-review-pass.svg",
+      "subject": "AI review pass",
+      "purpose": "",
+      "alt": "AI review pass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "AI review pass",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-up-needed.svg",
+      "subject": "Sign-up needed",
+      "purpose": "",
+      "alt": "Sign-up needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-up needed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root {\n  --background: #0D2436;       \n  --surface: #FFFFFF;          \n  --surface-alt: #F4F7F9;      \n  --text: #14283A;             \n  --text-inverse: #F2F6F9;     \n  --muted: #4A6072;            \n  --line: #D3DDE4;             \n  --accent: #E8A93C;           \n  --accent-strong: #B87F14;    \n  --accent-deep: #96660F;      \n  --primary: #123049;          \n  --primary-hover: #0B2233;    \n  --primary-deep: #06131E;     \n  --on-accent: #13293D;        \n  --success: #2E6B4F;          \n  --error: #A33B2E;            \n  --focus: #E8A93C;            \n  --radius-card: 14px;\n  --radius-control: 8px;\n  --font-display: 'Albert Sans', 'Segoe UI', sans-serif;\n  --font-body: 'Public Sans', 'Segoe UI', sans-serif;\n}\n \nh1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; color: var(--text); }\nbody { font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); background: var(--background); }\n\n \nbutton.ss-primary { background: var(--primary); color: var(--surface); border: none; border-radius: var(--radius-control); min-height: 48px; padding: 12px 24px; font-family: var(--font-body); font-weight: 600; font-size: 16px; white-space: nowrap; }\nbutton.ss-primary:hover { background: var(--primary-hover); }\nbutton.ss-primary:active { background: var(--primary-deep); }\nbutton.ss-primary[aria-disabled=\"true\"] { background: var(--accent); color: var(--on-accent); cursor: not-allowed; }\nbutton.ss-primary[aria-disabled=\"true\"]:hover { background: var(--accent); }\nbutton.ss-secondary { background: var(--surface); color: var(--text); border: 2px solid var(--primary); border-radius: var(--radius-control); min-height: 48px; padding: 12px 20px; font-weight: 600; }\nbutton.ss-secondary:hover { border-color: var(--accent-strong); color: var(--primary-hover); }\nbutton.ss-secondary:active { background: var(--surface-alt); }\n\n \n.ss-drop { border: 2px dashed var(--line); border-radius: var(--radius-card); background: var(--surface-alt); }\n.ss-drop:hover { border-color: var(--muted); }\n.ss-drop.is-dragover { border-color: var(--accent-strong); background: #FBF3E2; }\n\n \ninput, select { font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-control); min-height: 44px; padding: 8px 12px; }\ninput:hover, select:hover { border-color: var(--muted); }\nselect:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }\nselect:disabled { border-style: solid; color: var(--muted); background: var(--surface-alt); }\n\n \ntable { border-collapse: collapse; font-variant-numeric: tabular-nums; }\nth { font-family: var(--font-display); font-size: 13.5px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--line); }\ntd { border-bottom: 1px solid var(--line); padding: 8px 12px; }\ntd.amount, th.amount { text-align: right; }\ntd.debit { color: var(--error); } td.credit { color: var(--success); }\n\n \n.ss-recon { display: grid; }\n.ss-recon-cell { background: var(--surface-alt); border-radius: var(--radius-control); padding: 10px 14px; }\n.ss-recon-cell.is-lit { background: #FBF3E2; }\n.ss-recon-balanced { color: var(--success); font-weight: 700; }\n\n \n.ss-bar { background: var(--surface-alt); border-radius: 999px; }\n.ss-bar-fill { background: var(--accent); border-radius: 999px; }\n\n \n.ss-error { background: #F8E9E6; color: var(--error); border-radius: var(--radius-control); padding: 12px 16px; }\n\n \n.ss-recon-cell.is-lit, .ss-bar-fill { transition: background-color 300ms ease, width 300ms ease; }\n@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "convert-statement"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Bank Statement Converter is an independent tool and is not affiliated with any bank. Free conversions run entirely on your device; results are estimates of your statement's own data, not financial advice."
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Contact – Bank Statement Converter",
+  "description": "Report a conversion error, suggest a format, or ask about a plan. Write through the form and tell us what you put in and what you expected.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "The form below reaches the site's owner directly. Every message is read by a person, and most get an answer within a few days."
+    },
+    {
+      "id": "wrong-results",
+      "title": "A statement that converted wrong",
+      "body": "If a page of your statement came out with missing rows, wrong amounts or a scrambled transaction list, send the message through the form and describe the problem. Include the bank's name, whether the file was a text pdf or a scanned pdf, roughly how many statement pages it covered, and paste a few lines of the output that looked wrong. A result you expected (say, a pdf to csv export with 42 rows) helps more than a general report. We fix what we can and reply with the corrected result or an honest explanation.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Bank name, text or scanned pdf, page count, and a short sample of the wrong output."
+        },
+        {
+          "title": "What happens next",
+          "body": "We reproduce the conversion, fix the parser where possible, and reply within a few days."
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Formats and features",
+      "body": "Requests for a new export format, a bank we handle badly, or a different layout of the excel spreadsheet output are welcome. Say what you need the converted data for and we will tell you plainly whether it fits the tool's job of helping you convert bank statement files, or not yet."
+    },
+    {
+      "id": "billing",
+      "title": "Plans and billing",
+      "body": "Questions about the Pro and Studio plans, the one-time page packs, a charge, or your monthly page allowance go through the same form. The [pricing page](/pricing/) lists every price and allowance, so check it first; if your question is about a payment you already made, include the date and amount. For refunds, see the [refund policy](/refund/)."
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot recover data from a statement you no longer have, convert documents that are not bank or card statements, or advise on accounting, taxes or bookkeeping: the tool turns your statement pages into an excel spreadsheet or csv file, and what you do with the numbers is your call. We also cannot take reports about other websites or services, even ones with similar names."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}

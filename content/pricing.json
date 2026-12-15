@@ -1,0 +1,198 @@
+{
+  "title": "Pricing – Bank Statement Converter",
+  "description": "Free browser conversion for text-based statements; paid cloud plans from $9 a month for scanned pages, AI review and a monthly page allowance. One-time packs available.",
+  "h1": "Pricing",
+  "heroText": "One plan set for two kinds of work. Converting text-based bank statements already happens free in your browser, with no account. The paid plans exist for the part your device cannot do: reading scanned pages with recognition, the AI review pass, and a monthly allowance of cloud pages for bookkeepers who process clients' statements in volume.",
+  "ctas": [
+    {
+      "label": "Convert a statement now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan adds the same cloud abilities; the difference is how many cloud pages a month you need. Secure checkout, cancel anytime.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "Text-based PDFs converted in your browser, no sign-up, no cap. This is the whole free product; cloud pages are not included."
+        },
+        {
+          "title": "Pro – $9 a month",
+          "body": "For a bookkeeper with a few clients. 200 cloud pages a month for scanned statements, each with the AI review pass."
+        },
+        {
+          "title": "Pro yearly – $7.50 a month",
+          "body": "Same 200 cloud pages a month, billed $90 yearly. Two months cheaper than paying monthly."
+        },
+        {
+          "title": "Studio – $29 a month",
+          "body": "For small firms processing statements in volume. 800 cloud pages a month, AI review included."
+        },
+        {
+          "title": "Studio yearly – $24.17 a month",
+          "body": "Same 800 cloud pages a month, billed $290 yearly. Two months cheaper than paying monthly."
+        },
+        {
+          "title": "150-Page Pack – $12.99 once",
+          "body": "A one-time pack for a busy month or a one-off project: 150 cloud pages that never expire. No subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "One sentence per row.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "150-Page Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/mo",
+              "$29/mo"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Yearly option",
+              "–",
+              "$90/yr ($7.50/mo)",
+              "$290/yr ($24.17/mo)"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Browser conversion, text PDFs",
+              "No cap",
+              "No cap",
+              "No cap"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Cloud pages a month",
+              "0",
+              "200",
+              "800"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Scanned statement reading",
+              "–",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "AI review pass",
+              "–",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-up needed",
+              "No",
+              "At checkout",
+              "At checkout"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-15"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as a page?",
+      "answer": "One PDF page processed in the cloud, usually one statement page. Conversions done in your browser never count against any allowance, free or paid."
+    },
+    {
+      "question": "Do unused cloud pages roll over?",
+      "answer": "No. A subscription's allowance resets at the start of each billing cycle. The 150-Page Pack is the opposite: its pages never expire, so an unused pack waits for your next busy month."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Anytime, from your account. You keep your plan's cloud pages until the end of the period you paid for, and nothing renews after that. Cancelling and billing follow the [terms of service](/terms/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the [refund policy](/refund/). If a result was wrong or a purchase was a mistake, [contact us](/contact/) with the details and we will make it right."
+    },
+    {
+      "question": "Is the free tool limited in any way?",
+      "answer": "Its only limit is the kind of PDF: text-based statements convert freely, scanned pages need the cloud and are what the paid plans sell. There is no account and no daily count on the browser path."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bank Statement Converter",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any modern web browser",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9",
+        "priceCurrency": "USD",
+        "description": "200 cloud pages a month"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "90",
+        "priceCurrency": "USD",
+        "description": "200 cloud pages a month, billed yearly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "29",
+        "priceCurrency": "USD",
+        "description": "800 cloud pages a month"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "290",
+        "priceCurrency": "USD",
+        "description": "800 cloud pages a month, billed yearly"
+      },
+      {
+        "@type": "Offer",
+        "name": "150-Page Pack",
+        "price": "12.99",
+        "priceCurrency": "USD",
+        "description": "150 cloud pages, one-time, never expire"
+      }
+    ]
+  }
+}
