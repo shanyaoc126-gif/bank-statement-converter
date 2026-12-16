@@ -301,7 +301,7 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
 .ss-scroll { overflow-x: auto; }
 .ss-doc-caption { font-size: 14px; font-weight: 600; color: var(--desk-quiet); margin-bottom: 8px; }
 table.ss-doc { width: 100%; border-collapse: collapse; font-size: 14.5px; color: var(--on-navy-muted); }
-.ss-doc th { text-align: left; font-size: 13px; font-weight: 600; color: var(--desk-quiet); background: #F5EFE4; padding: 9px 12px; }
+.ss-doc th { text-align: left; font-size: 13px; font-weight: 600; color: var(--desk-quiet); background: #F5EFE4; padding: 9px 12px; white-space: nowrap; }
 .ss-doc td { border-top: 1px solid var(--navy-line); padding: 9px 12px; vertical-align: top; }
 .ss-checked { margin-top: 8px; font-size: 13px; color: var(--on-navy-soft); }
 
