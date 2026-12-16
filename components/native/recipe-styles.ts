@@ -341,10 +341,12 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-page-light a.ss-cta-ghost { border-color: var(--primary); color: var(--primary); }
 .ss-page-light a.ss-cta-ghost:hover { background: var(--secondary-soft); border-color: var(--primary-hover); color: var(--primary-hover); }
 
-/* FAQ — one ruled look on every page; the frame kit draws the rules on bare details (borders, +/− marker, row padding),
-   this only sets type and colour so the same look works on the navy band and the light pages. */
+/* FAQ — no hairlines (taste: lines are only for real tables and form fields);
+   rows separate by space and the +/− marker alone. The frame kit still draws
+   the +/− marker and row padding; this drops its rules and sets type/colour. */
 .ss-faq-list { display: flex; flex-direction: column; }
-.ss-faq-list details { border-block-end-color: var(--navy-line); }
+.ss-faq { border-block-start: 0; }
+.ss-faq-list details, .ss-faq-item { border-block-start: 0; border-block-end: 0; }
 .ss-faq-list summary {
   font-family: var(--font-display); font-size: 15.5px; font-weight: 600; color: var(--text-inverse);
 }
@@ -399,11 +401,10 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
   padding: 12px 14px; box-shadow: var(--shadow-soft);
   animation: demoPdfIn var(--demo-t) infinite;
 }
-.ss-demo-pdf-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ss-demo-pdf-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; margin-bottom: 10px; }
 .ss-demo-pdf-bank { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--desk-body); }
 .ss-demo-pdf-file { font-size: 12px; color: var(--desk-quiet); }
-.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--desk-body); padding: 4px 0; }
-.ss-demo-pdf-row + .ss-demo-pdf-row { border-top: 1px solid var(--surface-soft); }
+.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--desk-body); padding: 5px 0; }
 .ss-demo-pdf-row span:first-child { color: var(--desk-quiet); }
 .ss-demo-upbar { height: 7px; border-radius: 999px; background: #F0E9DB; overflow: hidden; }
 .ss-demo-upbar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; animation: demoUpBar var(--demo-t) infinite; }
@@ -455,7 +456,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-page-light .ss-doc th { color: var(--desk-quiet); background: #F5EFE4; }
 .ss-page-light .ss-doc td { border-top-color: var(--line); }
 .ss-page-light .ss-checked { color: var(--desk-quiet); }
-.ss-page-light .ss-faq-list details { border-block-end-color: var(--line); }
+
 .ss-page-light .ss-faq-list summary { color: var(--desk-body); }
 .ss-page-light .ss-faq-a { color: var(--desk-quiet); }
 .ss-page-light .ss-back-tool { color: var(--primary); }
