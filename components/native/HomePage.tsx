@@ -10,11 +10,14 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // headline sits above it in a quiet role. Per the owner's request the tool
 // sits on the left of a two-column hero with a looping "what you get" demo on
 // the right; the frozen intro line sits under the split. The middle sections
-// (how-it-works, who-for, privacy, compare-free) render as a tidy card grid:
-// centred heading, equal-height white cards on the band, existing copy
-// verbatim. The remaining sections keep the shared SectionBlock rendering.
+// (how-it-works, who-for, privacy) render as alternating two-column rows per
+// the owner's reference: heading + lead on one side, a bordered supporting
+// panel (numbered steps or checklist rows) on the other, white background,
+// left-aligned headings, existing copy verbatim. compare-free keeps the tidy
+// card grid; the remaining sections keep the shared SectionBlock rendering.
 
 const CARD_SECTIONS = new Set(["how-it-works", "who-for", "privacy", "compare-free"]);
+const SPLIT_SECTIONS = ["how-it-works", "who-for", "privacy"];
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -41,7 +44,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <p>{renderInline(content.heroText)}</p>
         </div>
         {content.sections.map((section, index) =>
-          CARD_SECTIONS.has(section.id) ? (
+          SPLIT_SECTIONS.includes(section.id) ? (
+            <HomeSplitSection
+              key={section.id}
+              section={section}
+              flip={SPLIT_SECTIONS.indexOf(section.id) % 2 === 1}
+            />
+          ) : CARD_SECTIONS.has(section.id) ? (
             <HomeCardSection key={section.id} section={section} />
           ) : (
             <SectionBlock
@@ -102,6 +111,46 @@ function HomeCardSection({ section }: { section: PageSection }) {
         {section.body && !hasGrid ? (
           <div className="ss-home-card ss-home-card-prose">{renderProse(section.body)}</div>
         ) : null}
+        {section.table ? <SectionTable table={section.table} /> : null}
+      </div>
+    </section>
+  );
+}
+
+function HomeSplitSection({ section, flip }: { section: PageSection; flip: boolean }) {
+  const hasGrid = Boolean(section.items?.length || section.steps?.length);
+  return (
+    <section id={section.id} className="ss-section ss-split">
+      <div className="ss-shell">
+        <div className={flip ? "ss-split-row ss-split-flip" : "ss-split-row"}>
+          <div className="ss-split-text">
+            <h2>{section.title}</h2>
+            {section.body && hasGrid ? <div className="ss-split-lead">{renderProse(section.body)}</div> : null}
+          </div>
+          <div className="ss-split-panel">
+            {section.steps?.length ? (
+              <ol className="ss-split-list ss-split-steps">
+                {section.steps.map((step) => (
+                  <li key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>{renderInline(step.body)}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {section.items?.length ? (
+              <ul className="ss-split-list ss-split-check">
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{renderInline(item.body)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.body && !hasGrid ? <div className="ss-home-card-prose">{renderProse(section.body)}</div> : null}
+          </div>
+        </div>
         {section.table ? <SectionTable table={section.table} /> : null}
       </div>
     </section>

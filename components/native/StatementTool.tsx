@@ -260,7 +260,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
       data-error={state === "error" ? error?.code : undefined}
       aria-label={t.toolLabel}
     >
-      <div className="ss-tool-body">
+      <div className={`ss-tool-body${state === "success" ? "" : " is-landing"}`}>
         <div className="ss-tool-part">
           <div
             className={`ss-drop${dragOver ? " is-dragover" : ""}${file ? " has-file" : ""}`}
@@ -348,9 +348,9 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
           ) : null}
         </div>
 
+        {state === "success" ? (
         <div className="ss-tool-part">
-          {state === "success" ? (
-            <div className="ss-result" aria-live="polite">
+          <div className="ss-result" aria-live="polite">
               <p className="ss-vh">{formatMessage(t.resultAnnounce, { tx: editRows.length, pages })}</p>
               <div className="ss-recon">
                 <div><span>{t.pagesLabel}</span><b>{formatNumber(pages, "en")}</b></div>
@@ -425,8 +425,8 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
               </div>
               <p className="ss-export-hint">{t.exportHint}</p>
             </div>
-          ) : null}
         </div>
+        ) : null}
       </div>
 
       {state !== "success" ? (
