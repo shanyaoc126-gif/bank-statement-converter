@@ -66,9 +66,13 @@ const primary = {
   // tool: exports and options
   downloadXlsx: "Download XLSX",
   downloadCsv: "Download CSV",
-  exportHint: "Rows are editable before you export; the balance check above re-runs as you edit.",
+  exportHint: "The transaction list above is editable — fix any row and export again. The statement is parsed in your browser and never uploaded; export it as an XLSX table or a CSV file.",
   moreOptions: "More options",
   includeBalance: "Include the balance column in exports",
+  csvDelimiter: "CSV delimiter",
+  csvDelimiterComma: "Comma (Excel, most accounting software)",
+  csvDelimiterSemicolon: "Semicolon (European locales)",
+  csvDelimiterTab: "Tab",
 
   // tool: errors
   errNotPdf: "That file is not a PDF. Bank statements arrive as PDF files — choose the statement PDF and try again.",

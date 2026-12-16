@@ -9,6 +9,7 @@ import {
   recalcTotals,
   rowsToCsv,
   rowsToXlsx,
+  type CsvDelimiter,
   type PdfTextItem,
   type StatementRow,
 } from "@/lib/statement-engine";
@@ -34,6 +35,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
   const [pages, setPages] = useState(0);
   const [signAmbiguous, setSignAmbiguous] = useState(0);
   const [includeBalance, setIncludeBalance] = useState(true);
+  const [delimiter, setDelimiter] = useState<CsvDelimiter>(",");
   const [dragOver, setDragOver] = useState(false);
   const [isSample, setIsSample] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
@@ -211,7 +213,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     let blob: Blob;
     let name: string;
     if (format === "csv") {
-      blob = new Blob([rowsToCsv(model, includeBalance)], { type: "text/csv;charset=utf-8" });
+      blob = new Blob([rowsToCsv(model, includeBalance, delimiter)], { type: "text/csv;charset=utf-8" });
       name = `${base}.csv`;
     } else {
       blob = new Blob([rowsToXlsx(model, includeBalance) as BlobPart], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
@@ -225,7 +227,7 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-  }, [editRows, file, includeBalance]);
+  }, [delimiter, editRows, file, includeBalance]);
 
   const pct = state === "success"
     ? 100
@@ -453,6 +455,14 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
         <div className="ss-more-row">
           <input id="ss-include-balance" type="checkbox" checked={includeBalance} onChange={(e) => setIncludeBalance(e.target.checked)} />
           <label htmlFor="ss-include-balance">{t.includeBalance}</label>
+        </div>
+        <div className="ss-more-row">
+          <label className="ss-more-label" htmlFor="ss-csv-delimiter">{t.csvDelimiter}</label>
+          <select id="ss-csv-delimiter" value={delimiter} onChange={(e) => setDelimiter(e.target.value as CsvDelimiter)}>
+            <option value=",">{t.csvDelimiterComma}</option>
+            <option value=";">{t.csvDelimiterSemicolon}</option>
+            <option value={"\t"}>{t.csvDelimiterTab}</option>
+          </select>
         </div>
       </details>
     </section>

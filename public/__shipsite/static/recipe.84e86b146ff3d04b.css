@@ -249,6 +249,8 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
 .ss-tool-more summary:hover { color: var(--primary-hover); }
 .ss-more-row { display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px; font-size: 14px; color: var(--desk-body); }
 .ss-more-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+.ss-more-row .ss-more-label { font-weight: 600; white-space: nowrap; }
+.ss-more-row select { font: inherit; color: var(--desk-body); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
 
 /* Convert row and errors */
 .ss-convert-row { padding: 0 24px 24px; }

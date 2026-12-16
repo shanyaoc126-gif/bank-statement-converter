@@ -281,18 +281,29 @@ function xmlEscape(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
+function csvCell(value: string, delimiter: string): string {
+  return new RegExp(`["\\r\\n${escapeRegExp(delimiter)}]`).test(value)
+    ? '"' + value.replace(/"/g, '""') + '"'
+    : value;
 }
 
-/** CSV of the transaction list, Excel-ready. */
-export function rowsToCsv(rows: StatementRow[], includeBalance: boolean): string {
-  const head = includeBalance ? "Date,Description,Amount,Balance" : "Date,Description,Amount";
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&");
+}
+
+export type CsvDelimiter = "," | ";" | "\t";
+
+/** CSV of the transaction list, Excel-ready. The delimiter is a comma by
+ * default; semicolon and tab match locales and importers that split on them. */
+export function rowsToCsv(rows: StatementRow[], includeBalance: boolean, delimiter: CsvDelimiter = ","): string {
+  const head = ["Date", "Description", "Amount", ...(includeBalance ? ["Balance"] : [])]
+    .map((cell) => csvCell(cell, delimiter))
+    .join(delimiter);
   const lines = [head];
   for (const row of rows) {
     const cells = [row.date, row.description, row.amount.toFixed(2)];
     if (includeBalance) cells.push(row.balance == null ? "" : row.balance.toFixed(2));
-    lines.push(cells.map(csvCell).join(","));
+    lines.push(cells.map((cell) => csvCell(cell, delimiter)).join(delimiter));
   }
   return lines.join("\r\n") + "\r\n";
 }

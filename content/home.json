@@ -129,6 +129,112 @@
       }
     },
     {
+      "id": "csv-contents",
+      "title": "What the CSV export contains",
+      "body": "The file you get when you convert a bank statement to CSV is only as useful as what lands in it, so here is exactly what it holds: one row per transaction, in the order the statement printed them.",
+      "items": [
+        {
+          "title": "Four columns",
+          "body": "Date, Description and Amount, plus Balance when the statement prints one and the balance column is switched on. Amount is signed: money out is negative, money in positive, so your software can sort inflows from outflows without a formula."
+        },
+        {
+          "title": "Numbers your software can sum",
+          "body": "Amounts are plain decimals with two places — no currency symbols, no thousands separators — so =SUM() works on the column the moment the file opens."
+        },
+        {
+          "title": "Your edits included",
+          "body": "The export takes the transaction list exactly as it stands on screen. Fix a misread date or amount in the table and the next download carries the fix; nothing is regenerated behind your back."
+        }
+      ]
+    },
+    {
+      "id": "csv-options",
+      "title": "Delimiter and balance-column options",
+      "body": "Two export options live behind More options in the tool, and both apply to the file you download, not to some separate paid mode.",
+      "items": [
+        {
+          "title": "Delimiter",
+          "body": "The CSV is comma-separated by default. If your spreadsheet opens the file with every field crammed into one column — common on locales that use the comma as a decimal mark — switch the delimiter to semicolon, or to tab for tools that prefer it."
+        },
+        {
+          "title": "Balance column",
+          "body": "Included whenever the statement prints a running balance, because a balance column is the fastest way to spot a row the parser dropped. Switch it off when your accounting import wants only Date, Description and Amount."
+        }
+      ]
+    },
+    {
+      "id": "import-accounting",
+      "title": "Importing the CSV into your accounting software",
+      "body": "The CSV is written for the import wizards: a header row, one transaction per line, ISO-style dates as printed on the statement.",
+      "items": [
+        {
+          "title": "QuickBooks, Xero and similar",
+          "body": "Use the software's bank statement or CSV import, and map the columns once: Date to Date, Description to the payee or memo field, Amount to the amount field. Keep the balance column on during your first import to check no row was lost, then drop it."
+        },
+        {
+          "title": "Excel and Google Sheets",
+          "body": "Excel opens the file directly; Google Sheets takes it through File → Import. If the columns refuse to split, re-export with the semicolon delimiter and pick it in the import dialog."
+        },
+        {
+          "title": "A sanity check worth ten seconds",
+          "body": "After importing, compare the row count and the closing balance against the PDF's last page. The balance check in the tool already re-adds the running balance; the same number in your ledger confirms nothing was dropped in transit."
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "Offline conversion: your statement never leaves the device",
+      "body": "This is an offline bank statement converter in the sense that matters: once the page has loaded, the PDF is opened, read and turned into a transaction list by JavaScript running in your browser. No file is sent to a server at any point in the loop.",
+      "items": [
+        {
+          "title": "What never leaves your device",
+          "body": "The statement PDF, the parsed rows and the exported CSV or XLSX. There is no upload step to skip, no queue, and no copy of your file on anyone's server to wonder about later."
+        },
+        {
+          "title": "Why that is also faster",
+          "body": "Uploading a 30-page statement, waiting for a server, and downloading the result is minutes of round trips. Here the work happens at disk speed on your machine, and the export is generated locally the moment you click."
+        },
+        {
+          "title": "The one exception",
+          "body": "Scanned or photographed pages are images, and a browser cannot read them without a recognition model. Those pages are the only thing this site ever processes off-device, and the tool tells you plainly when a file needs that path."
+        }
+      ]
+    },
+    {
+      "id": "by-bank",
+      "title": "Does it work with my bank's statement?",
+      "body": "A bank statement converter by bank list is how most tools advertise themselves; this one parses the document instead, so the honest answer depends on the layout, not the logo. Text-based statements from the major banks — Chase, Bank of America, Wells Fargo, Citibank, HSBC, Barclays, Lloyds and the like — share the tabular layout family this parser is built around, and they convert cleanly.",
+      "items": [
+        {
+          "title": "How to tell in ten seconds",
+          "body": "Open the PDF and try to select a transaction line with your cursor. If the text selects, it is a text-based PDF and the browser tool will read it. If you get nothing but an image selection, it is a scan."
+        },
+        {
+          "title": "When a layout surprises us",
+          "body": "Unusual columns, merged date cells, or a balance printed in a footer can produce a wrong row. Ambiguous rows are flagged for review in the table, and if a statement comes out structurally wrong, [write to us with the bank's name and we will add the layout](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "faq-csv",
+      "title": "FAQ: CSV vs Excel, scanned pages, page limits",
+      "body": "The three questions that come up most often after a first conversion, answered short.",
+      "items": [
+        {
+          "title": "CSV or Excel — which should I export?",
+          "body": "Both come from the same on-screen list, so nothing differs in content. Export CSV when a piece of software asks for it — most accounting imports do — and XLSX when you will keep working in Excel or Sheets yourself."
+        },
+        {
+          "title": "What about scanned pages?",
+          "body": "The browser tool reads text, not pictures, so scanned pages need the recognition path on the server. The tool detects this and says so up front rather than handing you an empty table."
+        },
+        {
+          "title": "Is there a page limit?",
+          "body": "The browser converts files up to 100 pages, free, with no daily count — long statements are read page by page and merged into one list. Bigger than that, split the PDF; the order is preserved."
+        }
+      ]
+    },
+    {
       "id": "start",
       "title": "Convert a statement now",
       "body": "The tool is at the top of this page.",
