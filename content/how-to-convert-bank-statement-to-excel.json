@@ -38,6 +38,33 @@
       "body": "Download the spreadsheet as .xlsx and open it in Excel. The columns arrive as Date, Description and Amount, so the sheet is usable immediately — no re-mapping headers, no cleanup pass. If your destination is accounting software rather than Excel, export as CSV instead; the converter offers that option for exactly those imports."
     },
     {
+      "id": "csv-export",
+      "title": "What the CSV export contains (delimiter, balance column)",
+      "body": "The file this bank statement converter gives you is only as useful as what lands in it, so here is exactly what it holds: one row per transaction, in the order the statement printed them.",
+      "items": [
+        {
+          "title": "Four columns",
+          "body": "Date, Description and Amount, plus Balance when the statement prints one and the balance column is switched on. Amount is signed: money out is negative, money in positive, so your software can sort inflows from outflows without a formula."
+        },
+        {
+          "title": "Numbers your software can sum",
+          "body": "Amounts are plain decimals with two places — no currency symbols, no thousands separators — so =SUM() works on the column the moment the file opens."
+        },
+        {
+          "title": "Your edits included",
+          "body": "The export takes the transaction list exactly as it stands on screen. Fix a misread date or amount in the table and the next download carries the fix; nothing is regenerated behind your back."
+        },
+        {
+          "title": "Delimiter",
+          "body": "The CSV is comma-separated by default. If your spreadsheet opens the file with every field crammed into one column — common on locales that use the comma as a decimal mark — switch the delimiter to semicolon, or to tab for tools that prefer it."
+        },
+        {
+          "title": "Balance column",
+          "body": "Included whenever the statement prints a running balance, because a balance column is the fastest way to spot a row the parser dropped. Switch it off when your accounting import wants only Date, Description and Amount."
+        }
+      ]
+    },
+    {
       "id": "worked-example",
       "title": "A worked example, from a real run",
       "body": "The clearest way to see the process is on a real statement. Take a sample statement PDF — banks and open-data projects publish some publicly — and run it through the [live converter](/) exactly as in Step 1. On the left of your screen you have the original PDF lines; in the preview you have the extracted rows. Follow the statement top to bottom and compare: each transaction line on the PDF should correspond to one row in the preview, with the same date, the same amount and the description carried over whole. Finish with the check from Step 2: credits minus debits from the extracted rows should equal the closing balance printed on the PDF minus its opening balance. When those two figures agree on a statement you did not prepare, you know the process works — and you know it works on your bank's layout, not just on a demo file."
@@ -58,6 +85,21 @@
         {
           "title": "Row integrity",
           "body": "No transaction is split across two rows, and no two transactions are merged into one. Descriptions that wrapped onto a second line on the PDF are the usual culprit."
+        }
+      ]
+    },
+    {
+      "id": "csv-import",
+      "title": "Importing the CSV into your accounting software",
+      "body": "The CSV this bank statement converter writes is made for the import wizards: a header row, one transaction per line, ISO-style dates as printed on the statement.",
+      "items": [
+        {
+          "title": "QuickBooks, Xero and similar",
+          "body": "Use the software's bank statement or CSV import, and map the columns once: Date to Date, Description to the payee or memo field, Amount to the amount field. Keep the balance column on during your first import to check no row was lost, then drop it."
+        },
+        {
+          "title": "Excel and Google Sheets",
+          "body": "Excel opens the file directly; Google Sheets takes it through File → Import. If the columns refuse to split, re-export with the semicolon delimiter and pick it in the import dialog."
         }
       ]
     }
