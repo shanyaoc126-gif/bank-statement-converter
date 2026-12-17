@@ -13,10 +13,10 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // (how-it-works, who-for, privacy) render as alternating two-column rows per
 // the owner's reference: heading + lead on one side, a bordered supporting
 // panel (numbered steps or checklist rows) on the other, white background,
-// left-aligned headings, existing copy verbatim. compare-free keeps the tidy
-// card grid; the remaining sections keep the shared SectionBlock rendering.
+// left-aligned headings, existing copy verbatim. The remaining sections keep
+// the shared SectionBlock rendering.
 
-const CARD_SECTIONS = new Set(["how-it-works", "who-for", "privacy", "compare-free"]);
+const CARD_SECTIONS = new Set(["how-it-works", "who-for", "privacy"]);
 const SPLIT_SECTIONS = ["how-it-works", "who-for", "privacy"];
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
@@ -126,6 +126,9 @@ function HomeSplitSection({ section, flip }: { section: PageSection; flip: boole
           <div className="ss-split-text">
             <h2>{section.title}</h2>
             {section.body && hasGrid ? <div className="ss-split-lead">{renderProse(section.body)}</div> : null}
+            {section.link ? (
+              <a className="ss-back-tool" href={section.link.href}>{section.link.label}</a>
+            ) : null}
           </div>
           <div className="ss-split-panel">
             {section.steps?.length ? (

@@ -2,7 +2,7 @@
   "title": "Bank Statement Converter – Free PDF to Excel & CSV",
   "description": "Convert a PDF bank statement to Excel or a CSV file in your browser. No upload, no sign-up, free for text-based statements. Scanned pages run in the cloud on paid plans.",
   "h1": "Bank Statement Converter",
-  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: drop in a statement and copy the result straight into Excel, or export a CSV file for your accounting software. Text-based PDFs convert free, with no sign-up and no cap on how many you run on your own device (files up to 100 pages). Scanned statements need the cloud, and the paid plans cover those.",
+  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Text-based PDFs convert free, with no sign-up; scanned statements need the cloud, and the paid plans cover those.",
   "ctas": [
     {
       "label": "Convert a statement now",
@@ -19,11 +19,12 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Our free bank statement converter works in three steps, with no account, and the file never leaves your device on the free path.",
+      "body": "Our free bank statement converter works in three steps, with no account, and the file never leaves your device on the free path. Nothing to install and nothing to configure — each step runs in the tab you have open.\n\nWhy the free tier is different: most bank statement converter services meter you before you see a single row. The biggest ones do: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) (as of 15 Dec 2026), and [DocuClipper offers no free tool at all, only a 14-day trial](https://www.docuclipper.com/pricing/) (as of 15 Dec 2026). Here, text-based PDF to Excel is free on your own device, without an account, because your browser does the work.",
+      "link": { "label": "Read the full step-by-step guide", "href": "/how-to-convert-bank-statement-to-excel/" },
       "steps": [
         {
           "title": "Drop in your PDF",
-          "body": "Pick a bank statement PDF from your computer. Text-based statements from most banks work as they are."
+          "body": "Pick a statement PDF — text-based statements from most banks work as they are."
         },
         {
           "title": "Check the transaction list",
@@ -31,7 +32,7 @@
         },
         {
           "title": "Export to Excel or CSV",
-          "body": "Once the bank statement converter has parsed your pages, download the result as an Excel workbook (.xlsx) or a CSV file, or copy the rows straight into Excel and your accounting software."
+          "body": "The bank statement converter exports an Excel workbook (.xlsx) or a CSV — or copy the rows straight into Excel."
         }
       ]
     },
@@ -39,14 +40,15 @@
       "id": "who-for",
       "title": "Who uses it",
       "body": "Built for people who reach for a bank statement converter every month and cannot afford copy-paste errors.",
+      "link": { "label": "See what the paid plans add", "href": "/pricing/" },
       "items": [
         {
           "title": "Bookkeepers and accountants",
-          "body": "Run this bank statement converter on each client's PDF and get Excel in minutes, then reconcile as usual. For scanned statements, the paid cloud plans add recognition and an AI review pass."
+          "body": "Run this bank statement converter on each client's PDF and get Excel in minutes, then reconcile as usual."
         },
         {
           "title": "Small business owners",
-          "body": "Turn your own statements into a transaction list your accounting software can import — the bank statement converter works without sending account data to a server."
+          "body": "Turn your own statements into a transaction list your accounting software can import, without sending account data to a server."
         },
         {
           "title": "One-off users",
@@ -65,14 +67,10 @@
         },
         {
           "title": "Paid, in the cloud",
-          "body": "Scanned pages need recognition models that run on our server. On a paid plan, those pages are sent to the site's server for recognition; how long they are kept follows the retention switch described in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off. Also in [terms](/terms/); cookie use is described in the [cookie notice](/cookies/)."
+          "body": "Scanned pages need recognition models that run on our server. On a paid plan they are uploaded and processed there; how long they are kept follows the retention switch in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off."
         }
-      ]
-    },
-    {
-      "id": "compare-free",
-      "title": "Why the free tier is different",
-      "body": "Most bank statement converter services meter you before you see a single row. The biggest ones do: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) (as of 15 Dec 2026), and [DocuClipper offers no free tool at all, only a 14-day trial](https://www.docuclipper.com/pricing/) (as of 15 Dec 2026). Here, text-based PDF to Excel is free on your own device, without an account, because your browser does the work and costs the site nothing to run."
+      ],
+      "link": { "label": "Read the privacy policy", "href": "/privacy/" }
     },
     {
       "id": "limits",
@@ -81,7 +79,7 @@
       "items": [
         {
           "title": "Text-based PDFs",
-          "body": "Statements with selectable text parse well in this bank statement converter, including common bank layouts. Rows the parser is unsure about, such as an ambiguous debit or credit sign, are highlighted for a quick check, and if a page comes out wrong, [tell us which bank and we will look](/contact/)."
+          "body": "Statements with selectable text parse well, including common bank layouts. Rows the parser is unsure about, such as an ambiguous debit or credit sign, are highlighted for a quick check — if a page comes out wrong, [tell us which bank and we will look](/contact/)."
         },
         {
           "title": "Scanned or photographed pages",
@@ -104,7 +102,7 @@
             "cells": [
               "Text-based PDF",
               "Your browser",
-              "Free, no cap (files up to 100 pages), no sign-up"
+              "Free, no cap, no sign-up"
             ],
             "status": "working"
           },
@@ -134,7 +132,7 @@
       "items": [
         {
           "title": "Free and no sign-up",
-          "body": "For text-based statements you need nothing but this page — [the step-by-step guide](/how-to-convert-bank-statement-to-excel/) walks through the whole conversion, from checking the PDF type to the balance check. When you hit scanned pages, [the plans](/pricing/) are waiting."
+          "body": "For text-based statements you need nothing but this page — [the step-by-step guide](/how-to-convert-bank-statement-to-excel/) walks through the whole conversion. When you hit scanned pages, [the plans](/pricing/) are waiting."
         }
       ]
     }
@@ -142,19 +140,19 @@
   "faq": [
     {
       "question": "Is this bank statement converter really free?",
-      "answer": "Yes for text-based PDFs. This bank statement converter runs in your browser, costs the site nothing, so there is no sign-up, no daily count, and no cap on how many files you run — each file can hold up to 100 pages. Scanned statements need server-side recognition, and those pages are metered on the paid plans."
+      "answer": "Yes for text-based PDFs: the converter runs in your browser, so there is no sign-up, no daily count, and no cap on how many files you run. Scanned statements need server-side recognition, metered on the [paid plans](/pricing/)."
     },
     {
       "question": "Can I try it without my own file?",
-      "answer": "Yes. The Try a sample button on the tool loads a real text-based bank statement PDF and converts it in your browser — this bank statement converter applies the same parser your own file goes through. It is labelled as a sample, and nothing is uploaded — the sample runs on your device like everything else on the free path."
+      "answer": "Yes. The Try a sample button loads a real text-based bank statement PDF, labelled as a sample, and converts it in your browser with the same parser your own file goes through. Nothing is uploaded — the sample runs on your device."
     },
     {
       "question": "Is my bank statement uploaded?",
-      "answer": "Not on the free path. Text-based statements are parsed entirely on your device — this bank statement converter reads them with browser JavaScript and the file never leaves it. Scanned pages are the exception: recognition runs on the site's server, so those pages are uploaded and processed there, and how long they are kept follows the retention switch in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off."
+      "answer": "Not on the free path. Text-based statements are parsed entirely on your device and the file never leaves it. Scanned pages are the exception: recognition runs on the site's server, and the [privacy policy](/privacy/) says how long anything is kept there."
     },
     {
       "question": "How do I get the result into Excel?",
-      "answer": "Three ways, all free: download an Excel workbook (.xlsx), download a CSV file your accounting software can import, or copy the rows this bank statement converter shows in its preview straight into a spreadsheet. Dates, descriptions, amounts and — when the statement has them — running balances come out in separate columns. Delimiter, balance-column and accounting-import details are covered in [the step-by-step guide](/how-to-convert-bank-statement-to-excel/)."
+      "answer": "Three ways, all free: download an Excel workbook (.xlsx), download a CSV your accounting software can import, or copy the preview rows straight into a spreadsheet. Dates, descriptions, amounts and running balances come out in separate columns; delimiter and import details are in [the step-by-step guide](/how-to-convert-bank-statement-to-excel/)."
     },
     {
       "question": "Which banks are supported?",
@@ -166,7 +164,7 @@
     },
     {
       "question": "What happens when a statement fails to convert?",
-      "answer": "You always get a reason, not an error code. A statement with no text layer — a scan or a photo — is refused by the bank statement converter with a pointer to the paid cloud plans that read scanned pages. If a text-based statement parses but comes out wrong, write to us with the bank's name and what you saw, and we will look at that layout."
+      "answer": "You always get a reason, not an error code. A statement with no text layer — a scan or a photo — is refused with a pointer to the paid cloud plans that read scanned pages. If a text-based statement parses but comes out wrong, write to us with the bank's name and what you saw, and we will look at that layout."
     },
     {
       "question": "What if I paid and want my money back?",
