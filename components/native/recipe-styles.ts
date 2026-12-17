@@ -317,7 +317,7 @@ table.ss-doc { width: 100%; border-collapse: collapse; font-size: 14.5px; color:
 .ss-checked { margin-top: 8px; font-size: 13px; color: var(--on-navy-soft); }
 
 /* Closing card and CTAs */
-.ss-closing-card { background: var(--surface); color: var(--desk-body); border-radius: var(--radius); padding: 26px; }
+.ss-closing-card { background: var(--surface); color: var(--desk-body); border-radius: var(--radius); --closing-pad: 26px; padding: var(--closing-pad); }
 .ss-closing-card h2 { color: var(--desk-body); }
 .ss-closing-card .ss-lede, .ss-closing-card .ss-prose { color: var(--desk-quiet); }
 .ss-closing-card .ss-cols h3, .ss-closing-card .ss-steps-flow h3 { color: var(--desk-body); }
@@ -326,6 +326,7 @@ table.ss-doc { width: 100%; border-collapse: collapse; font-size: 14.5px; color:
 .ss-closing-card .ss-doc-caption { color: var(--desk-body); }
 .ss-closing-card .ss-checked { color: var(--desk-quiet); }
 .ss-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.ss-closing-card .ss-cta-row { margin-left: calc(-1 * var(--closing-pad, 26px)); }
 a.ss-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 22px; border-radius: var(--radius-control);
@@ -464,7 +465,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-split { background: var(--surface); padding: 40px 0; }
 .ss-split-row {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 20px 48px; align-items: start;
+  gap: 20px 48px; align-items: center;
 }
 .ss-split-row.ss-split-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .ss-split-row.ss-split-flip .ss-split-text { order: 2; }
@@ -568,7 +569,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
   .ss-convert-row { padding: 0 16px 16px; }
   .ss-drop { min-height: 200px; padding: 28px 14px; }
   .ss-section { padding: 30px 0; }
-  .ss-closing-card { padding: 18px; }
+  .ss-closing-card { --closing-pad: 18px; padding: 18px; }
   .ss-footer-inner { grid-template-columns: 1fr; gap: 20px; }
   .ss-plans { grid-template-columns: 1fr; }
 }
