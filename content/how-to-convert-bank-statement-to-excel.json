@@ -1,0 +1,79 @@
+{
+  "title": "How to Convert a Bank Statement PDF to Excel (3 Steps)",
+  "description": "Turn a bank statement PDF into an Excel spreadsheet in three steps: check the PDF type, convert in your browser, verify the balance. Free, no sign up, no upload.",
+  "h1": "How to Convert a Bank Statement PDF to Excel",
+  "heroText": "Three steps: drop the statement PDF into the converter on this site's home page, check the transaction list against the balance on the statement, then export as .xlsx and open it in Excel. There is no sign up and nothing is uploaded — the conversion happens in your browser, and it is free to use as often as you like. This guide walks through each step, including the one check that tells you the conversion is right.",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "before-you-start",
+      "title": "Before you start: is your PDF text-based or scanned?",
+      "body": "Everything on this page applies to text-based PDFs — the kind a bank generates when it issues the statement digitally. If you instead have a scan or a photo of a paper statement, the free browser converter is not the right lane: reading scanned pages is an OCR feature of the paid plans. There is a ten-second test that tells you which kind you have.",
+      "items": [
+        {
+          "title": "The quick test",
+          "body": "Open the PDF in any PDF reader and try to select a line of text with your cursor, then copy it. If the text comes out as readable words and numbers, the PDF is text-based and the browser converter will handle it. If you cannot select anything, or selection grabs the whole page like an image, it is a scan."
+        }
+      ]
+    },
+    {
+      "id": "step-1",
+      "title": "Step 1: Drop the PDF into the browser converter",
+      "body": "Open the converter on the [home page](/), and either drag your statement PDF onto it or pick the file from your device. Parsing starts right away — there is no account to create. All of the work happens on your own device: no statement bytes leave your browser at any point, so the document stays yours throughout."
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2: Check the parsed transactions in the preview",
+      "body": "The converter shows what it read as a transaction list before you export anything. Look over the preview against the PDF: dates present on every row, amounts present and on the right side, descriptions intact rather than cut mid-word, and the rows in the same order the statement shows them. Then run the reconciliation: add up the credits, subtract the debits, and confirm the result matches the statement's closing balance minus its opening balance. If that figure agrees, the extraction caught every transaction. If it does not, the discrepancy is in the preview where you can see and fix it — which is exactly why the preview exists."
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3: Export as .xlsx and open it in Excel",
+      "body": "Download the spreadsheet as .xlsx and open it in Excel. The columns arrive as Date, Description and Amount, so the sheet is usable immediately — no re-mapping headers, no cleanup pass. If your destination is accounting software rather than Excel, export as CSV instead; the converter offers that option for exactly those imports."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from a real run",
+      "body": "The clearest way to see the process is on a real statement. Take a sample statement PDF — banks and open-data projects publish some publicly — and run it through the [live converter](/) exactly as in Step 1. On the left of your screen you have the original PDF lines; in the preview you have the extracted rows. Follow the statement top to bottom and compare: each transaction line on the PDF should correspond to one row in the preview, with the same date, the same amount and the description carried over whole. Finish with the check from Step 2: credits minus debits from the extracted rows should equal the closing balance printed on the PDF minus its opening balance. When those two figures agree on a statement you did not prepare, you know the process works — and you know it works on your bank's layout, not just on a demo file."
+    },
+    {
+      "id": "before-import",
+      "title": "The ten-second check before importing into accounting software",
+      "body": "If the spreadsheet is headed for QuickBooks, Xero or another accounting package, run three quick checks first. They take seconds and catch almost every import problem at the source.",
+      "items": [
+        {
+          "title": "Row count",
+          "body": "The number of transaction rows in the sheet matches the number of transaction lines on the PDF."
+        },
+        {
+          "title": "Totals",
+          "body": "Credits minus debits still reconciles with the statement's opening and closing balance — in the exported file, not just the preview."
+        },
+        {
+          "title": "Row integrity",
+          "body": "No transaction is split across two rows, and no two transactions are merged into one. Descriptions that wrapped onto a second line on the PDF are the usual culprit."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What about scanned statements?",
+      "answer": "The free browser converter reads text-based PDFs only. Scanned or photographed statements need OCR, which is what the [paid plans](/pricing/) provide in the cloud — the scan has to be processed off-device, so it does not fall under the no-upload promise."
+    },
+    {
+      "question": "Does a multi-page statement work?",
+      "answer": "Yes. The converter reads the whole PDF and keeps the transactions in statement order across pages. Check the preview row by row as in Step 2 — page breaks are where layouts occasionally misbehave — and fix anything off in the preview before exporting."
+    },
+    {
+      "question": "What if columns come out misaligned or a row breaks?",
+      "answer": "Fix it in the preview: a row can be edited or removed there, and a merged or split transaction can be corrected before anything is exported. The preview is editable precisely so that a parsing slip never reaches your spreadsheet. If a layout parses badly every time — a bank format the converter handles poorly — [report it](/contact/) with the bank's name and what went wrong, and it goes on the list to fix."
+    }
+  ]
+}
