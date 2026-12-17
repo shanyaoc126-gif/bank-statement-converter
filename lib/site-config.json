@@ -235,6 +235,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/how-to-convert-bank-statement-to-excel/",
+      "contentKey": "how-to-convert-bank-statement-to-excel",
+      "role": "guide",
+      "title": "How to Convert a Bank Statement PDF to Excel (3 Steps)",
+      "description": "Turn a bank statement PDF into an Excel spreadsheet in three steps: check the PDF type, convert in your browser, verify the balance. Free, no sign up, no upload.",
+      "index": true,
+      "navLabel": "PDF to Excel Guide",
+      "lastModified": "2026-12-17",
+      "canonical": "/how-to-convert-bank-statement-to-excel/"
     }
   ],
   "nav": [
@@ -245,6 +256,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "PDF to Excel Guide",
+      "href": "/how-to-convert-bank-statement-to-excel/"
     },
     {
       "label": "About",
@@ -1097,6 +1112,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "PDF to Excel Guide",
+          "href": "/how-to-convert-bank-statement-to-excel/"
         },
         {
           "label": "About",
