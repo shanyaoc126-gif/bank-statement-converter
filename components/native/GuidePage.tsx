@@ -20,6 +20,7 @@ export default function GuidePage({ route, content, config }: PageProps) {
       <main id="main" className="ss-page-light">
         <div className="ss-shell ss-doc-head">
           <h1>{content.h1}</h1>
+          {content.toolHint ? <p className="ss-hint">{renderInline(content.toolHint)}</p> : null}
           {content.heroText ? <p className="ss-doc-lede">{renderInline(content.heroText)}</p> : null}
         </div>
         {content.sections.map((section, index) => (

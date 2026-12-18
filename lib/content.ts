@@ -71,6 +71,10 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** One short pointer line under the H1 (e.g. the guide's link back to the
+   *  converter) — rendered with the prose inline renderer, so [label](href)
+   *  links work. */
+  toolHint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
