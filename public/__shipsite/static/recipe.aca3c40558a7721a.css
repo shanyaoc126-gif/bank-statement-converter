@@ -73,6 +73,14 @@ a { color: var(--link-on-navy); }
    There it fills the feature line like the sections do; inside a section it
    keeps the centred 1120 cap. */
 main > .ss-shell { max-width: none; margin-left: 0; margin-right: 0; }
+/* Doc heads and the back-tool row sit straight on main: put their content on
+   the same edge the nested shells' (1120 + 2×20) content edge gives — 60px in
+   from the feature line on desktop, the shell's own 20px on small screens. */
+main > .ss-shell.ss-doc-head,
+main > .ss-shell.ss-back-tool {
+  padding-left: max(20px, calc((100% - 1080px) / 2));
+  padding-right: max(20px, calc((100% - 1080px) / 2));
+}
 
 /* Skip link */
 .ss-skip {
