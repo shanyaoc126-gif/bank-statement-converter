@@ -70,6 +70,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-3f1444b8-e70-bank-statement.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bankstatementconvert.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_3f1444b8-e70"

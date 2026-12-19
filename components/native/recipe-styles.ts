@@ -294,11 +294,11 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
 
 /* Sections below the tool */
 .ss-section { padding: 36px 0; }
-/* Homepage sections sit on the same left edge as the hero's card boxes (the
-   feature line, x=120 at 1440): the nested shell keeps its 1120 measure but
-   pins it to that edge instead of centring (which put their text 60px in),
-   and bands offset to the feature line's own left edge on full-bleed. */
-.ss-hero-head ~ .ss-section > .ss-shell { max-width: 1120px; margin-inline: 0; padding-left: 0; padding-right: 0; }
+/* Homepage sections sit on the hero's own 1120 measure and edges (x=160 at
+   1440): the nested shell keeps its 1120 cap, centred like the hero split
+   above it, so every section's column 2 lands on the hero demo card's line
+   (post-launch finding: the who-for text column sat 27px left of it). */
+.ss-hero-head ~ .ss-section > .ss-shell { max-width: 1120px; margin-inline: auto; padding-left: 0; padding-right: 0; }
 .ss-hero-head ~ .ss-section.ss-band > .ss-shell {
   max-width: min(1120px, 100% - 2 * var(--ss-gutter, 24px));
   margin-left: max(var(--ss-gutter, 24px), calc((100% - var(--ss-feature, 1200px)) / 2));
@@ -490,10 +490,13 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
    bordered rows. Reuses the page's existing copy and layout tokens. */
 .ss-split { background: var(--surface); padding: 40px 0; }
 .ss-split-row {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 20px 48px; align-items: center;
+  /* The hero split's own tracks (58fr/42fr, 24px gap), so a section's
+     column 2 starts on the same line as the demo card above it. */
+  display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 20px 24px; align-items: center;
 }
-.ss-split-row.ss-split-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+/* Flip swaps only the children (panel onto the hero's wide track, text onto
+   the demo card's track); the tracks themselves stay one shared grid. */
 .ss-split-row.ss-split-flip .ss-split-text { order: 2; }
 .ss-split-row.ss-split-flip .ss-split-panel { order: 1; }
 .ss-split-text h2 {
