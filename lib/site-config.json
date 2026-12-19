@@ -1156,6 +1156,7 @@
   ],
   "footerNote": "Bank Statement Converter is an independent tool and is not affiliated with any bank. Free conversions run entirely on your device; results are estimates of your statement's own data, not financial advice.",
   "attribution": false,
+  "contactEmail": "hello@bankstatementconvert.org",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
