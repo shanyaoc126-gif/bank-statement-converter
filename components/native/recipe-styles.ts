@@ -136,7 +136,7 @@ main > .ss-shell.ss-back-tool {
 .ss-footer-small { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; padding-top: 18px; padding-bottom: 24px; color: var(--on-navy-soft); font-size: 13px; }
 
 /* Hero */
-.ss-hero-head { padding-top: 30px; padding-bottom: 16px; }
+.ss-hero-head { padding-top: 30px; padding-bottom: 16px; padding-left: 0; padding-right: 0; }
 .ss-hero-kicker { font-size: 14.5px; font-weight: 500; color: var(--on-navy-soft); }
 .ss-hero-display {
   font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px);
@@ -184,7 +184,10 @@ button.ss-secondary:active { background: #F0E9DB; }
 .ss-sample-btn { align-self: center; }
 
 /* Tool card */
-.ss-tool { background: var(--surface); color: var(--desk-body); border: 1px solid var(--line); border-radius: var(--radius); }
+/* One card with a visible edge (390px post-launch finding): the warm line
+   token alone vanished against the #FDFBF7 ground, so the card carries the
+   stronger line plus a soft shadow; the demo card keeps its matched rhythm. */
+.ss-tool { background: var(--surface); color: var(--desk-body); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(58, 50, 43, .05), 0 10px 30px rgba(58, 50, 43, .08); }
 .ss-tool-body { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(300px, 7fr); gap: 24px; padding: 24px; }
 .ss-tool-body.is-landing { grid-template-columns: minmax(0, 1fr); }
 .ss-tool-body.is-landing .ss-drop { align-self: center; width: min(100%, 460px); }
@@ -291,6 +294,16 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
 
 /* Sections below the tool */
 .ss-section { padding: 36px 0; }
+/* Homepage sections sit on the same left edge as the hero's card boxes (the
+   feature line, x=120 at 1440): the nested shell keeps its 1120 measure but
+   pins it to that edge instead of centring (which put their text 60px in),
+   and bands offset to the feature line's own left edge on full-bleed. */
+.ss-hero-head ~ .ss-section > .ss-shell { max-width: 1120px; margin-inline: 0; padding-left: 0; padding-right: 0; }
+.ss-hero-head ~ .ss-section.ss-band > .ss-shell {
+  max-width: min(1120px, 100% - 2 * var(--ss-gutter, 24px));
+  margin-left: max(var(--ss-gutter, 24px), calc((100% - var(--ss-feature, 1200px)) / 2));
+  margin-right: 0;
+}
 .ss-section.ss-band { background: var(--band); }
 .ss-section h2 {
   font-family: var(--font-display); font-size: 23px; line-height: 1.25;
@@ -398,11 +411,16 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-demo-card {
   display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%; min-height: 0;
   background: var(--surface); color: var(--desk-body);
-  border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 24px;
+  box-shadow: 0 1px 2px rgba(58, 50, 43, .05), 0 10px 30px rgba(58, 50, 43, .08);
 }
 .ss-demo-stage { display: grid; flex: 1 1 auto; min-height: 0; }
 .ss-demo-scene { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+/* The upload scene sits above the result scene (both share grid-area 1/1);
+   without stacking the invisible result table's td hit-tests over the
+   "Sample Statement.pdf" line (post-launch finding 5). */
 .ss-demo-scene-upload {
+  position: relative; z-index: 2;
   display: flex; flex-direction: column; justify-content: center; gap: 12px;
   border: 1.5px dashed var(--line-strong); border-radius: 12px;
   background: var(--surface-alt); padding: 16px;
