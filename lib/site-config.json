@@ -1165,5 +1165,12 @@
       "payment_platform"
     ]
   },
+  "analyticsTags": {
+    "ga4": "G-ZKP9SBBRF6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "bankstatementconvert.org"
+    }
+  },
   "googleSiteVerification": "ucN1IerWlavofG1RV3MOIIrjrLavTjrRExEGHNHGhzM"
 }
