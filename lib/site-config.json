@@ -2,7 +2,7 @@
   "title": "Bank Statement Converter – Free PDF to Excel & CSV",
   "description": "Convert a bank statement PDF to Excel or CSV right in your browser. Free, no sign-up, and your file never leaves your device.",
   "brandName": "Bank Statement Converter",
-  "domain": "bank-statement-converter.shipsite-preview.dev",
+  "domain": "https://bankstatementconvert.org",
   "language": "en",
   "locales": [],
   "routes": [

@@ -238,7 +238,12 @@ export function siteOrigin(): string {
       // Fall through to the contract domain when the build-time override is invalid.
     }
   }
-  return `https://${siteConfig.domain}`;
+  // The contract domain may be stored with or without its scheme.
+  try {
+    return new URL(siteConfig.domain).origin;
+  } catch {
+    return `https://${siteConfig.domain}`;
+  }
 }
 
 /** Preview workers.dev builds must never look indexable. Production is the
