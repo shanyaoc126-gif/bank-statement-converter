@@ -1145,6 +1145,7 @@
   },
   "analyticsTags": {
     "ga4": "G-ZKP9SBBRF6",
+    "clarity": "zx1u5geaa9",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bankstatementconvert.org"
