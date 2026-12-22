@@ -31,8 +31,8 @@
     },
     {
       "id": "text-or-scan",
-      "title": "Text-based or scanned: only the ten-second selection test",
-      "body": "Every bank PDF is one of two kinds, and the selection test tells you which in ten seconds. Nothing else about the file — its bank, its language, its length — changes what happens next.",
+      "title": "The selection test: what each answer means for the steps that follow",
+      "body": "This guide runs on one loop — test the file, convert and reconcile, export — and the selection test is the only part of it you do by hand. What your selection carries away with it is the file's text layer; what it leaves behind is a scan. The three items below take each answer, plus the in-between case, and follow each to the step it sets up. Nothing about the file — its bank, its language, its length — changes what happens next.",
       "items": [
         {
           "title": "Run the test",
