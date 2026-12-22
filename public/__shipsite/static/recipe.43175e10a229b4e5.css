@@ -487,7 +487,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
    heading + lead on one side, a bordered supporting panel (numbered steps or
    checklist rows) on the other; white ground, left-aligned headings, compact
    bordered rows. Reuses the page's existing copy and layout tokens. */
-.ss-split { background: var(--surface); padding: 40px 0; }
+.ss-split { background: var(--surface); padding-block: var(--ss-section); }
 .ss-split-row {
   /* The hero split's own tracks (58fr/42fr, 24px gap), so a section's
      column 2 starts on the same line as the demo card above it. */

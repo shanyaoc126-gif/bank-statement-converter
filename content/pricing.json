@@ -2,6 +2,7 @@
   "title": "Pricing – Bank Statement Converter",
   "description": "Free browser conversion for text-based statements; paid cloud plans from $9 a month for scanned pages, AI review and a monthly page allowance. One-time packs available.",
   "h1": "Pricing",
+  "updatedAt": "2026-12-22",
   "heroText": "One plan set for two kinds of work. Converting text-based bank statements already happens free in your browser, with no account. The paid plans exist for the part your device cannot do; each plan below says exactly what it adds, for bookkeepers who process clients' statements in volume.",
   "ctas": [
     {
@@ -30,7 +31,7 @@
         },
         {
           "title": "Studio – $29 a month",
-          "body": "For small firms processing statements in volume. 800 cloud pages a month, AI review included."
+          "body": "For small firms processing statements in volume. 800 cloud pages a month, enough for roughly 27 clients at 30 scanned pages each."
         },
         {
           "title": "Studio yearly – $24.17 a month",
