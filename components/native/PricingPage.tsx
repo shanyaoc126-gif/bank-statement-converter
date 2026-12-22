@@ -45,6 +45,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
             <div className="ss-shell">
               <h2>{plans.title}</h2>
               {plans.body ? <div className="ss-lede">{renderProse(plans.body)}</div> : null}
+              <p className="ss-hint">{t.planComingSoonNote}</p>
               <PricingPlans plans={cards} strings={t} />
             </div>
           </section>

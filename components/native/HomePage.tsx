@@ -1,7 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { FaqList, SectionBlock, SectionTable, CtaRow, renderInline, renderProse } from "../site/prose";
+import { FaqList, SectionBlock, SectionTable, CtaRow, UpdatedLine, renderInline, renderProse } from "../site/prose";
 import StatementTool from "./StatementTool";
 import ToolDemo from "./ToolDemo";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -29,6 +29,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="ss-shell ss-hero-head">
           <h1 className="ss-hero-kicker">{content.h1}</h1>
           <p className="ss-hero-display">{t.heroDisplay}</p>
+          {content.updatedAt ? <UpdatedLine date={content.updatedAt} /> : null}
         </div>
         <div className="ss-shell" id="convert">
           <div className="ss-hero-split">

@@ -89,6 +89,7 @@ function latestCheckedAt(content: PageContent): string | null {
     }
   };
   add(content.heroText);
+  add((content as { updatedAt?: string }).updatedAt);
   for (const section of content.sections ?? []) {
     add(section.body);
     add(section.table?.lastCheckedAt);

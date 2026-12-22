@@ -75,7 +75,7 @@
     {
       "id": "step-2",
       "title": "Step 2: the balance reconciliation check, in depth",
-      "body": "The hard half of how to convert bank statement PDF to Excel is not the conversion; it is trusting the spreadsheet enough to file it. This step separates a spreadsheet you can file from one you quietly distrust: the statement hands you the arithmetic, and the check is whether the extracted rows reproduce it.",
+      "body": "The hard half of the job is not the conversion; it is trusting the spreadsheet enough to file it. This step separates a spreadsheet you can file from one you quietly distrust: the statement hands you the arithmetic, and the check is whether the extracted rows reproduce it.",
       "items": [
         {
           "title": "The equation",
@@ -121,7 +121,7 @@
     {
       "id": "worked-example",
       "title": "A real run, and the ten-second check on it",
-      "body": "The clearest way to see how to convert bank statement PDF to Excel is one real statement converted live — [try the sample on the home page](/). Take a two-page checking statement: 47 rows, opening balance 1,845.20, closing 2,228.65, total credits 4,120.00, total debits 3,736.55. It converts to a preview in about a second, and the three counts below judge it in ten more.",
+      "body": "The clearest way to see the loop come together is one real statement converted live — [try the sample on the home page](/). Take a two-page checking statement: 47 rows, opening balance 1,845.20, closing 2,228.65, total credits 4,120.00, total debits 3,736.55. It converts to a preview in about a second, and the three counts below judge it in ten more.",
       "items": [
         {
           "title": "Count the rows",

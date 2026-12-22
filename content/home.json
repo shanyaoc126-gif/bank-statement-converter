@@ -2,7 +2,8 @@
   "title": "Free Bank Statement Converter – PDF to Excel & CSV in Your Browser",
   "description": "Convert a PDF bank statement to Excel or CSV free in your browser. No sign-up, nothing uploaded — text-based statements convert in seconds, right on your device.",
   "h1": "Bank Statement Converter",
-  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Scanned statements need the cloud, and the paid plans cover those.",
+  "updatedAt": "2026-12-22",
+  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. It runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Scanned statements need the cloud, and the paid plans cover those.",
   "ctas": [
     {
       "label": "Convert a statement now",
@@ -298,6 +299,7 @@
         "@type": "SoftwareApplication",
         "name": "Bank Statement Converter",
         "applicationCategory": "FinanceApplication",
+        "dateModified": "2026-12-22",
         "operatingSystem": "Any modern web browser",
         "description": "Converts PDF bank statements to Excel-compatible and CSV transaction lists in the visitor's browser.",
         "offers": {

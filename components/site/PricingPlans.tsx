@@ -60,7 +60,7 @@ export function PricingPlans({ plans, strings: t }: { plans: PlanCard[]; strings
                 <a className="ss-primary" href="/">{t.freePlanCta}</a>
               ) : (
                 <p className="ss-plan-soon">
-                  <b>{t.planComingSoon}.</b> {t.planComingSoonNote}
+                  <b>{t.planComingSoon}.</b>
                 </p>
               )}
             </article>

@@ -86,12 +86,17 @@ a { color: var(--link-on-navy); }
 main > .ss-shell { max-width: none; margin-left: 0; margin-right: 0; }
 /* Doc heads and the back-tool row sit straight on main: put their content on
    the same edge the nested shells' (1120 + 2×20) content edge gives — 60px in
-   from the feature line on desktop, the shell's own 20px on small screens. */
+   from the feature line on desktop, the shell's own 20px on small screens. The
+   back-tool row adds no indent of its own, so it lines up with every block. */
 main > .ss-shell.ss-doc-head,
 main > .ss-shell.ss-back-tool {
   padding-left: max(20px, calc((100% - 1080px) / 2));
   padding-right: max(20px, calc((100% - 1080px) / 2));
 }
+/* The row's links are buttons: their 22px padding plus the 1px border would set
+   their text 23px inside the edge every other block uses, so pull the row out
+   by exactly that. */
+main > .ss-shell.ss-back-tool > .ss-cta-row { margin-left: -23px; }
 
 /* Skip link */
 .ss-skip {
@@ -298,8 +303,9 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
    1440): the nested shell keeps its 1120 cap, centred like the hero split
    above it, so every section's column 2 lands on the hero demo card's line
    (post-launch finding: the who-for text column sat 27px left of it). */
-.ss-hero-head ~ .ss-section > .ss-shell { max-width: 1120px; margin-inline: auto; padding-left: 0; padding-right: 0; }
-.ss-hero-head ~ .ss-section.ss-band > .ss-shell {
+/* One left edge for every section (x=120 at 1440, post-launch finding: two
+   sections sat 40px right of the other six). */
+.ss-hero-head ~ .ss-section > .ss-shell {
   max-width: min(1120px, 100% - 2 * var(--ss-gutter, 24px));
   margin-left: max(var(--ss-gutter, 24px), calc((100% - var(--ss-feature, 1200px)) / 2));
   margin-right: 0;
@@ -562,7 +568,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 
 /* Document pages (pricing, contact, legal) */
 .ss-doc-head { padding: 34px 0 4px; }
-.ss-doc-meta { margin-top: 6px; color: var(--desk-quiet); font-size: 14px; }
+.ss-doc-meta, .ss-updated { margin-top: 6px; color: var(--desk-quiet); font-size: 14px; }
 .ss-toc { margin-top: 22px; padding: 14px 18px; background: #F5EFE4; border-radius: var(--radius); max-width: 62ch; }
 .ss-toc-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--desk-quiet); text-transform: uppercase; letter-spacing: .04em; }
 .ss-toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
@@ -601,7 +607,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 @media (max-width: 700px) {
   .ss-wordmark-name { display: none; }
   .ss-header-row { gap: 6px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  .ss-nav { gap: 0; flex-wrap: wrap; min-inline-size: 0; }
+  .ss-nav { gap: 14px; flex-wrap: wrap; min-inline-size: 0; }
   .ss-header-row:has(> .ss-nav) { flex-wrap: wrap; }
   .ss-header-row > .ss-nav { flex-wrap: wrap; min-inline-size: 0; }
   .ss-tool-more select { max-inline-size: 100%; }

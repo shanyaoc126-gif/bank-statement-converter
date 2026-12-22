@@ -44,7 +44,7 @@ export function formatDate(iso: string): string {
 export function UpdatedLine({ date }: { date?: string }) {
   if (!date) return null;
   return (
-    <p className="ss-doc-meta">
+    <p className="ss-doc-meta ss-updated">
       {"Updated "}
       <time dateTime={date}>{formatDate(date)}</time>
     </p>
