@@ -1,4 +1,4 @@
-import { CtaRow, FaqList, SectionBlock } from "./prose";
+import { CtaRow, FaqList, SectionBlock, UpdatedLine } from "./prose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 
@@ -12,6 +12,7 @@ export function LegalDoc({ content, language }: { content: PageContent; language
     <>
       <div className="ss-shell ss-doc-head">
         <h1>{content.h1}</h1>
+        <UpdatedLine date={content.updatedAt} />
         {content.heroText ? <p className="ss-doc-lede">{content.heroText}</p> : null}
       </div>
       {content.sections.map((section, index) => (

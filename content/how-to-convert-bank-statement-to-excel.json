@@ -7,6 +7,11 @@
       "label": "Convert a statement now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Compare Free",
+      "href": "/#compare-free",
+      "primary": false
     }
   ],
   "sections": [
@@ -21,7 +26,7 @@
         },
         {
           "title": "Convert and reconcile",
-          "body": "Run the conversion, then check credits minus debits against the statement's closing balance minus its opening balance before trusting anything."
+          "body": "Run the conversion, then spend ten seconds on the preview before trusting anything: the three counts are spelled out in Step 2 below."
         },
         {
           "title": "Export and open",
@@ -165,5 +170,6 @@
       "question": "Does a multi-page statement work?",
       "answer": "Yes. The parser reads page by page and keeps the rows in order, so the running balance stays continuous across page breaks — that continuity is exactly what the balance check in step 2 relies on."
     }
-  ]
+  ],
+  "updatedAt": "2026-12-19"
 }

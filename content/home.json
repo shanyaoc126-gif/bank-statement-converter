@@ -35,7 +35,7 @@
         },
         {
           "title": "Export to Excel or CSV",
-          "body": "The bank statement converter exports an Excel workbook (.xlsx) or a CSV, or copies the rows into Excel."
+          "body": "It exports an Excel workbook (.xlsx) or a CSV, or copies the rows into Excel."
         }
       ],
       "table": {
@@ -72,15 +72,15 @@
     {
       "id": "who-for",
       "title": "Who uses it",
-      "body": "Built for people who reach for a bank statement converter every month and cannot afford copy-paste errors.",
+      "body": "Built for people who convert a statement every month and cannot afford copy-paste errors.",
       "link": {
-        "label": "See what the paid plans add",
-        "href": "/pricing/"
+        "label": "Compare Free",
+        "href": "#compare-free"
       },
       "items": [
         {
           "title": "Bookkeepers and accountants",
-          "body": "Run this bank statement converter on each client's PDF and get Excel in minutes, then reconcile as usual."
+          "body": "Run this tool on each client's PDF and get Excel in minutes, then reconcile as usual."
         },
         {
           "title": "Small business owners",
@@ -88,18 +88,18 @@
         },
         {
           "title": "One-off users",
-          "body": "Need one statement converted once? This free bank statement converter does it in your browser. [Ask us anything](/contact/) if your statement does not parse."
+          "body": "Need one statement converted once? The converter above does the job free, with no account. [Ask us anything](/contact/) if your statement does not parse."
         }
       ]
     },
     {
       "id": "privacy",
       "title": "Where your file goes",
-      "body": "This bank statement converter has two paths, and the difference is the whole point of this site.",
+      "body": "The tool has two paths, and the difference is the whole point of this site.",
       "items": [
         {
           "title": "Free, in your browser",
-          "body": "The free bank statement converter parses text-based statements on your own device. The file is never uploaded, so nothing about your account leaves your computer."
+          "body": "The free tier parses text-based statements on your own device. The file is never uploaded, so nothing about your account leaves your computer."
         },
         {
           "title": "Paid, in the cloud",
@@ -138,9 +138,64 @@
       }
     },
     {
+      "id": "compare-free",
+      "title": "Why the free tier is different",
+      "body": "Most converters meter you before you see a single row. The biggest ones do: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) (as of 15 Dec 2026), and [DocuClipper offers no free tool at all, only a 14-day trial](https://www.docuclipper.com/pricing/) (as of 15 Dec 2026). Here, text-based PDF to Excel is free on your own device, without an account, because your browser does the work and costs the site nothing to run.",
+      "table": {
+        "caption": "What the free tool does next to a paid plan",
+        "columns": [
+          "",
+          "Free, on this page",
+          "Paid plans"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Text-based PDF pages",
+              "Free, no cap, no sign-up",
+              "Included"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Scanned or photographed pages",
+              "Not available: the browser cannot read images",
+              "Run on the server with recognition and an AI review pass"
+            ],
+            "status": "coming"
+          },
+          {
+            "cells": [
+              "Account",
+              "Not needed",
+              "Needed"
+            ],
+            "status": "coming"
+          },
+          {
+            "cells": [
+              "Where your file goes",
+              "Never leaves your device",
+              "Scanned pages are sent to the site's server and not kept after the job"
+            ],
+            "status": "coming"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "Coming soon"
+            ],
+            "status": "coming"
+          }
+        ]
+      }
+    },
+    {
       "id": "limits",
       "title": "What it converts, honestly",
-      "body": "No bank statement converter reads every layout perfectly. This one is built to be clear about what it can and cannot do.",
+      "body": "No converter reads every layout perfectly. This one is built to be clear about what it can and cannot do.",
       "items": [
         {
           "title": "Text-based PDFs",
@@ -193,7 +248,7 @@
     {
       "id": "start",
       "title": "Convert a statement now",
-      "body": "The free bank statement converter is at the top of this page.",
+      "body": "The tool is at the top of this page.",
       "items": [
         {
           "title": "Free and no sign-up",
@@ -204,7 +259,7 @@
   ],
   "faq": [
     {
-      "question": "Is this bank statement converter really free?",
+      "question": "Is this converter really free?",
       "answer": "Yes for text-based PDFs: the converter runs in your browser, so there is no sign-up, no daily count, and no cap on how many files you run. Scanned statements need server-side recognition, metered on the [paid plans](/pricing/)."
     },
     {
@@ -221,7 +276,7 @@
     },
     {
       "question": "Which banks are supported?",
-      "answer": "This bank statement converter parses text-based statements from most banks rather than a fixed list, because the parsing runs on the document itself. If your bank's layout produces a wrong result, tell us the bank and we will check it."
+      "answer": "It parses text-based statements from most banks rather than a fixed list, because the parsing runs on the document itself. If your bank's layout produces a wrong result, tell us the bank and we will check it."
     },
     {
       "question": "What does a paid plan add?",
@@ -256,7 +311,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this bank statement converter really free?",
+            "name": "Is this converter really free?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes for text-based PDFs: the conversion runs in your browser with no sign-up and no cap on how many files (up to 100 pages each). Scanned statements are metered on the paid plans."

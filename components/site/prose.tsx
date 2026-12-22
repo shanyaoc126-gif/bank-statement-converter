@@ -40,6 +40,17 @@ export function formatDate(iso: string): string {
   return `${Number(d)} ${MONTHS[Number(m) - 1] ?? ""} ${y}`;
 }
 
+/** "Updated 19 December 2026" in the article header, from the content's own updatedAt. */
+export function UpdatedLine({ date }: { date?: string }) {
+  if (!date) return null;
+  return (
+    <p className="ss-doc-meta">
+      {"Updated "}
+      <time dateTime={date}>{formatDate(date)}</time>
+    </p>
+  );
+}
+
 export function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
     <div className="ss-table-block">
@@ -84,7 +95,7 @@ export function SectionBlock({
 }) {
   const hasGrid = Boolean(section.items?.length || section.steps?.length);
   return (
-    <section id={section.id} className={`ss-section${banded ? " ss-band" : ""}`}>
+    <section id={section.id} className={`ss-section${banded ? " ss-band" : ""}${closing ? " ss-closing" : ""}`}>
       <div className="ss-shell">
         {closing ? (
           <div className="ss-closing-card">

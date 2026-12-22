@@ -33,7 +33,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ) : null}
           <span className="ss-wordmark-name">{config.brandName}</span>
         </a>
-        <nav className="ss-nav" aria-label={t.navLabel}>
+        <nav className="ss-nav" aria-label={t.navLabel} style={{ flexWrap: "wrap", minWidth: 0 }}>
           {config.nav.map((item) => (
             <a
               key={item.href}

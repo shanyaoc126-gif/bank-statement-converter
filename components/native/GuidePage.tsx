@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { CtaRow, FaqList, renderInline, SectionBlock } from "../site/prose";
+import { CtaRow, FaqList, renderInline, SectionBlock, UpdatedLine } from "../site/prose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
@@ -20,6 +20,17 @@ export default function GuidePage({ route, content, config }: PageProps) {
       <main id="main" className="ss-page-light">
         <div className="ss-shell ss-doc-head">
           <h1>{content.h1}</h1>
+          <UpdatedLine date={content.updatedAt} />
+          {content.sections.length > 1 ? (
+            <nav className="ss-toc" aria-label="On this page">
+              <p className="ss-toc-title">On this page</p>
+              <ol>
+                {content.sections.map((section) => (
+                  <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
           {content.toolHint ? <p className="ss-hint">{renderInline(content.toolHint)}</p> : null}
           {content.heroText ? <p className="ss-doc-lede">{renderInline(content.heroText)}</p> : null}
         </div>

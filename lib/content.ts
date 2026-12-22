@@ -67,6 +67,8 @@ export type PageSection = {
 };
 
 export type PageContent = {
+  /** The page's own last-updated date (ISO); shown as "Updated <date>" in the article header. */
+  updatedAt?: string;
   title?: string;
   description?: string;
   eyebrow?: string;

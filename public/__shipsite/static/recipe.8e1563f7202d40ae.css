@@ -336,7 +336,11 @@ table.ss-doc { width: 100%; border-collapse: collapse; font-size: 14.5px; color:
 .ss-closing-card .ss-doc-caption { color: var(--desk-body); }
 .ss-closing-card .ss-checked { color: var(--desk-quiet); }
 .ss-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.ss-closing-card .ss-cta-row { margin-left: calc(-1 * var(--closing-pad, 26px)); }
+.ss-closing-card .ss-cta-row,
+main > .ss-section.ss-closing .ss-closing-card > h2,
+main > .ss-section.ss-closing .ss-closing-card > .ss-lede,
+main > .ss-section.ss-closing .ss-closing-card > .ss-prose,
+main > .ss-section.ss-closing .ss-closing-card > .ss-cols { margin-left: calc(-1 * var(--closing-pad, 26px)); }
 a.ss-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 22px; border-radius: var(--radius-control);
@@ -547,6 +551,12 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 
 /* Document pages (pricing, contact, legal) */
 .ss-doc-head { padding: 34px 0 4px; }
+.ss-doc-meta { margin-top: 6px; color: var(--desk-quiet); font-size: 14px; }
+.ss-toc { margin-top: 22px; padding: 14px 18px; background: #F5EFE4; border-radius: var(--radius); max-width: 62ch; }
+.ss-toc-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--desk-quiet); text-transform: uppercase; letter-spacing: .04em; }
+.ss-toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.ss-toc a { color: var(--primary); font-size: 14.5px; text-underline-offset: 3px; }
+.ss-section[id], .ss-section :is(h2, h3)[id] { scroll-margin-top: 24px; }
 .ss-doc-head h1 { font-family: var(--font-display); font-size: var(--text-display); font-weight: 600; letter-spacing: -0.3px; color: var(--desk-body); text-wrap: balance; }
 .ss-doc-lede { padding-top: 14px; color: var(--desk-quiet); font-size: 16px; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
 
@@ -579,8 +589,11 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 }
 @media (max-width: 700px) {
   .ss-wordmark-name { display: none; }
-  .ss-header-row { gap: 6px; }
-  .ss-nav { gap: 0; }
+  .ss-header-row { gap: 6px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .ss-nav { gap: 0; flex-wrap: wrap; min-inline-size: 0; }
+  .ss-header-row:has(> .ss-nav) { flex-wrap: wrap; }
+  .ss-header-row > .ss-nav { flex-wrap: wrap; min-inline-size: 0; }
+  .ss-tool-more select { max-inline-size: 100%; }
   .ss-nav a { padding: 9px 9px; font-size: 14px; }
   .ss-hero-head { padding-top: 22px; }
   .ss-tool-body { padding: 16px; gap: 18px; }
