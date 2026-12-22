@@ -376,17 +376,6 @@
                   "source": "how-it-works"
                 }
               ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "one wide original ledger illustration set to the column with",
-                  "source": "who-for"
-                }
-              ]
             }
           ]
         },
@@ -684,17 +673,6 @@
                   {
                     "type": "prose",
                     "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "one wide original ledger illustration set to the column with",
-                    "source": "who-for"
                   }
                 ]
               }

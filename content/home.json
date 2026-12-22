@@ -2,7 +2,7 @@
   "title": "Free Bank Statement Converter – PDF to Excel & CSV in Your Browser",
   "description": "Convert a PDF bank statement to Excel or CSV free in your browser. No sign-up, nothing uploaded — text-based statements convert in seconds, right on your device.",
   "h1": "Bank Statement Converter",
-  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Text-based PDFs convert free, with no sign-up; scanned statements need the cloud, and the paid plans cover those.",
+  "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Scanned statements need the cloud, and the paid plans cover those.",
   "ctas": [
     {
       "label": "Convert a statement now",
@@ -19,15 +19,15 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Our free bank statement converter works in three steps, with no account, and the file never leaves your device on the free path. Nothing to install and nothing to configure — each step runs in the tab you have open.\n\nWhy the free tier is different: most bank statement converter services meter you before you see a single row. The biggest ones do: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) (as of 15 Dec 2026), and [DocuClipper offers no free tool at all, only a 14-day trial](https://www.docuclipper.com/pricing/) (as of 15 Dec 2026). Here, text-based PDF to Excel is free on your own device, without an account, because your browser does the work.",
+      "body": "Our free bank statement converter works in three steps, with no account, and the file never leaves your device on the free path — nothing to install, nothing to configure.\n\nMost services meter you before you see a row: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) and [DocuClipper offers no free tool at all](https://www.docuclipper.com/pricing/) (checked 15 Dec 2026). A converted list is a record you can file: the [IRS expects records that support income, deductions and credits](https://www.irs.gov/taxtopics/tc305), and a statement belongs with them.",
       "link": {
-        "label": "Read the full step-by-step guide",
+        "label": "Full step-by-step guide",
         "href": "/how-to-convert-bank-statement-to-excel/"
       },
       "steps": [
         {
           "title": "Drop in your PDF",
-          "body": "Pick a statement PDF — text-based statements from most banks work as they are."
+          "body": "Pick a statement PDF; text-based ones from most banks work as they are."
         },
         {
           "title": "Check the transaction list",
@@ -35,9 +35,39 @@
         },
         {
           "title": "Export to Excel or CSV",
-          "body": "The bank statement converter exports an Excel workbook (.xlsx) or a CSV — or copy the rows straight into Excel."
+          "body": "The bank statement converter exports an Excel workbook (.xlsx) or a CSV, or copies the rows into Excel."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three steps, and what each one does",
+        "columns": [
+          "Step",
+          "What the converter does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Drop in your PDF",
+              "Reads the text layer in order — up to 100 pages, nothing uploaded"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Check the transaction list",
+              "Checks date, description, amount and running balance; flags broken chains"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Export to Excel or CSV",
+              "Writes an .xlsx workbook or CSV on your device, or copies the rows"
+            ],
+            "status": "working"
+          }
+        ]
+      }
     },
     {
       "id": "who-for",
@@ -79,6 +109,32 @@
       "link": {
         "label": "Read the privacy policy",
         "href": "/privacy/"
+      },
+      "table": {
+        "caption": "The two paths, side by side",
+        "columns": [
+          "Statement type",
+          "Path",
+          "What happens to the file"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Text-based PDF",
+              "Free, in your browser",
+              "Parsed on your own device; never uploaded"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Scanned or photographed page",
+              "Paid, in the cloud",
+              "Uploaded to our server on a paid plan; deleted as soon as the job finishes, at most 7 days with the retention switch on"
+            ],
+            "status": "attention"
+          }
+        ]
       }
     },
     {

@@ -292,8 +292,8 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
 }
 
-/* Sections below the tool */
-.ss-section { padding: 36px 0; }
+/* Sections below the tool: spacing comes from the kit's one token
+   (frame.css .ss-section { padding-block: var(--ss-section) }); no override. */
 /* Homepage sections sit on the hero's own 1120 measure and edges (x=160 at
    1440): the nested shell keeps its 1120 cap, centred like the hero split
    above it, so every section's column 2 lands on the hero demo card's line
@@ -310,9 +310,9 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
   font-weight: 600; letter-spacing: -0.2px; color: var(--text-inverse);
   margin-bottom: 10px; text-wrap: balance;
 }
-.ss-lede { max-width: 66ch; color: var(--on-navy-muted); margin-bottom: 18px; }
+.ss-lede { max-width: 58ch; color: var(--on-navy-muted); margin-bottom: 18px; }
 .ss-lede p { margin-bottom: 10px; }
-.ss-prose { max-width: 66ch; color: var(--on-navy-muted); }
+.ss-prose { max-width: 58ch; color: var(--on-navy-muted); }
 .ss-prose p { margin-bottom: 14px; }
 .ss-prose > :last-child { margin-bottom: 0; }
 .ss-prose a, .ss-lede a, .ss-faq-a a { color: var(--link-on-navy); text-underline-offset: 3px; }
@@ -559,7 +559,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 /* Document pages (pricing, contact, legal) */
 .ss-doc-head { padding: 34px 0 4px; }
 .ss-doc-head h1 { font-family: var(--font-display); font-size: var(--text-display); font-weight: 600; letter-spacing: -0.3px; color: var(--desk-body); text-wrap: balance; }
-.ss-doc-lede { padding-top: 14px; color: var(--desk-quiet); font-size: 16px; line-height: 1.6; max-width: 76ch; text-wrap: pretty; }
+.ss-doc-lede { padding-top: 14px; color: var(--desk-quiet); font-size: 16px; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
 
 /* Pricing plans */
 .ss-period { display: inline-flex; gap: 4px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-top: 20px; }
@@ -597,7 +597,6 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
   .ss-tool-body { padding: 16px; gap: 18px; }
   .ss-convert-row { padding: 0 16px 16px; }
   .ss-drop { min-height: 200px; padding: 28px 14px; }
-  .ss-section { padding: 30px 0; }
   .ss-closing-card { --closing-pad: 18px; padding: 18px; }
   .ss-footer-inner { grid-template-columns: 1fr; gap: 20px; }
   .ss-plans { grid-template-columns: 1fr; }
