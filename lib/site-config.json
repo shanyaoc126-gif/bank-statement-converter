@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Bank Statement Converter – Free PDF to Excel & CSV",
-      "description": "Convert a PDF bank statement to Excel or a CSV file in your browser. No upload, no sign-up, free for text-based statements. Scanned pages run in the cloud on paid plans.",
+      "title": "Free Bank Statement Converter – PDF to Excel & CSV in Your Browser",
+      "description": "Convert a PDF bank statement to Excel or CSV free in your browser. No sign-up, nothing uploaded — text-based statements convert in seconds, right on your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:04c6c881844e11eee541512ece7edb8459e7c5ee8c8c1963784d54ca8f3de053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-15"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/pricing/",

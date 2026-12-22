@@ -1,6 +1,6 @@
 {
-  "title": "Bank Statement Converter – Free PDF to Excel & CSV",
-  "description": "Convert a PDF bank statement to Excel or a CSV file in your browser. No upload, no sign-up, free for text-based statements. Scanned pages run in the cloud on paid plans.",
+  "title": "Free Bank Statement Converter – PDF to Excel & CSV in Your Browser",
+  "description": "Convert a PDF bank statement to Excel or CSV free in your browser. No sign-up, nothing uploaded — text-based statements convert in seconds, right on your device.",
   "h1": "Bank Statement Converter",
   "heroText": "Convert a PDF bank statement into a clean transaction list without uploading it anywhere. This bank statement converter runs entirely in your browser: copy the result straight into Excel or export a CSV for your accounting software. Text-based PDFs convert free, with no sign-up; scanned statements need the cloud, and the paid plans cover those.",
   "ctas": [
@@ -20,7 +20,10 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "Our free bank statement converter works in three steps, with no account, and the file never leaves your device on the free path. Nothing to install and nothing to configure — each step runs in the tab you have open.\n\nWhy the free tier is different: most bank statement converter services meter you before you see a single row. The biggest ones do: [Bank Statement Converter gives new users 5 pages a month after sign-up](https://bankstatementconverter.com/subscribe) (as of 15 Dec 2026), and [DocuClipper offers no free tool at all, only a 14-day trial](https://www.docuclipper.com/pricing/) (as of 15 Dec 2026). Here, text-based PDF to Excel is free on your own device, without an account, because your browser does the work.",
-      "link": { "label": "Read the full step-by-step guide", "href": "/how-to-convert-bank-statement-to-excel/" },
+      "link": {
+        "label": "Read the full step-by-step guide",
+        "href": "/how-to-convert-bank-statement-to-excel/"
+      },
       "steps": [
         {
           "title": "Drop in your PDF",
@@ -40,7 +43,10 @@
       "id": "who-for",
       "title": "Who uses it",
       "body": "Built for people who reach for a bank statement converter every month and cannot afford copy-paste errors.",
-      "link": { "label": "See what the paid plans add", "href": "/pricing/" },
+      "link": {
+        "label": "See what the paid plans add",
+        "href": "/pricing/"
+      },
       "items": [
         {
           "title": "Bookkeepers and accountants",
@@ -70,7 +76,10 @@
           "body": "Scanned pages need recognition models that run on our server. On a paid plan they are uploaded and processed there; how long they are kept follows the retention switch in the [privacy policy](/privacy/) — at most 7 days with the switch on, deleted as soon as the job finishes with it off."
         }
       ],
-      "link": { "label": "Read the privacy policy", "href": "/privacy/" }
+      "link": {
+        "label": "Read the privacy policy",
+        "href": "/privacy/"
+      }
     },
     {
       "id": "limits",
