@@ -43,3 +43,32 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+
+/* Reading comfort (owner request, release quality report): body copy 16px or more on
+   every page, nothing meant to be read below 13px. The type scale's two smallest
+   steps get floors; reading paragraphs and list items take the body size. */
+:root {
+  --step--1: max(0.9375rem, clamp(0.8333rem, 0.8086rem + 0.1016vw, 0.9rem));
+  --step--2: max(0.8125rem, var(--step--2-base, 0.7813rem));
+}
+main :is(p, li, dd, dt, summary, blockquote):not(.ss-toc *, .ss-updated, .ss-doc-meta) {
+  font-size: 1rem;
+}
+/* The guide's reading text: step and item paragraphs and the hint under the h1
+   get a measure of about 45-75 characters a line (full width on a phone). */
+main :is(.ss-steps-flow, .ss-cols) :is(p, li),
+.ss-doc-head > .ss-hint {
+  max-inline-size: 36rem;
+}
+/* Space between the hint under the guide's h1 and the next paragraph. */
+.ss-doc-head > .ss-hint {
+  margin-block-end: 0.5em;
+}
+@media (min-width: 48rem) {
+  main :is(.ss-steps-flow, .ss-cols) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phones: the header nav wraps its links instead of running past the viewport. */
+@media (max-width: 47.99rem) {
+  .ss-header .ss-nav { flex-wrap: wrap; min-inline-size: 0; margin-inline: auto; justify-content: center; row-gap: 4px; }
+}

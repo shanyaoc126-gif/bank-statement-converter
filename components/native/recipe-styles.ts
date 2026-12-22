@@ -444,17 +444,17 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 }
 .ss-demo-pdf-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; margin-bottom: 10px; }
 .ss-demo-pdf-bank { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--desk-body); }
-.ss-demo-pdf-file { font-size: 12px; color: var(--desk-quiet); }
-.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--desk-body); padding: 5px 0; }
+.ss-demo-pdf-file { font-size: 13px; color: var(--desk-quiet); }
+.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--desk-body); padding: 5px 0; }
 .ss-demo-pdf-row span:first-child { color: var(--desk-quiet); }
 .ss-demo-upbar { height: 7px; border-radius: 999px; background: #F0E9DB; overflow: hidden; }
 .ss-demo-upbar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; animation: demoUpBar var(--demo-t) infinite; }
 .ss-demo-scene-result { display: flex; flex-direction: column; gap: 10px; animation: demoSceneResult var(--demo-t) infinite; }
-.ss-demo-export { align-self: flex-start; background: var(--ok-soft); color: var(--ok-ink); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; }
+.ss-demo-export { align-self: flex-start; background: var(--ok-soft); color: var(--ok-ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
 .ss-demo-table { width: 100%; border-collapse: collapse; }
-.ss-demo-table th { text-align: left; font-size: 11.5px; font-weight: 700; color: var(--desk-quiet); background: #F5EFE4; padding: 7px 9px; }
+.ss-demo-table th { text-align: left; font-size: 13px; font-weight: 700; color: var(--desk-quiet); background: #F5EFE4; padding: 7px 9px; }
 .ss-demo-table th:last-child, .ss-demo-table td:last-child { text-align: right; }
-.ss-demo-table td { border-top: 1px solid var(--line); padding: 6px 9px; font-size: 12.5px; color: var(--desk-body); font-variant-numeric: tabular-nums; }
+.ss-demo-table td { border-top: 1px solid var(--line); padding: 6px 9px; font-size: 13px; color: var(--desk-body); font-variant-numeric: tabular-nums; }
 .ss-demo-table td.neg { color: var(--bad); }
 .ss-demo-table td.pos { color: var(--ok-ink); font-weight: 600; }
 .ss-demo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; animation: demoSceneResult var(--demo-t) infinite; }
@@ -588,7 +588,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-plan.is-recommended { border: 2px solid var(--primary); padding: 17px; }
 .ss-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ss-plan-head h3 { font-size: 16px; font-weight: 700; color: var(--desk-body); }
-.ss-plan-flag { background: var(--accent-soft); color: var(--accent-deep); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ss-plan-flag { background: var(--accent-soft); color: var(--accent-deep); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .ss-plan-price { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.4px; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .ss-plan-per { font-size: 13px; color: var(--desk-quiet); margin-top: 2px; }
 .ss-plan-body { font-size: 14px; line-height: 1.55; color: var(--desk-quiet); flex: 1; text-wrap: pretty; }
