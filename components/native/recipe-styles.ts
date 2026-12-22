@@ -148,7 +148,8 @@ main > .ss-shell.ss-back-tool > .ss-cta-row { margin-left: -23px; }
   line-height: 1.14; font-weight: 600; letter-spacing: -0.4px;
   color: var(--text-inverse); text-wrap: balance;
 }
-.ss-hero-intro { padding-top: 16px; text-align: center; }
+main > .ss-shell.ss-hero-intro { padding-top: var(--ss-section); text-align: center; }
+main > .ss-section.ss-closing { padding-top: var(--ss-section); }
 .ss-hero-intro p { max-width: 74ch; margin: 0 auto; color: var(--on-navy-muted); font-size: 15.5px; text-wrap: pretty; }
 
 /* Buttons */
