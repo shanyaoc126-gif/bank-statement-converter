@@ -434,7 +434,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-demo-pdf-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; margin-bottom: 10px; }
 .ss-demo-pdf-bank { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--desk-body); }
 .ss-demo-pdf-file { font-size: 13px; color: var(--desk-quiet); }
-.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--desk-body); padding: 5px 0; }
+.ss-demo-pdf-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--desk-body); padding: 5px 0; }
 .ss-demo-pdf-row span:first-child { color: var(--desk-quiet); }
 .ss-demo-upbar { height: 7px; border-radius: 999px; background: #F0E9DB; overflow: hidden; }
 .ss-demo-upbar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; animation: demoUpBar var(--demo-t) infinite; }
