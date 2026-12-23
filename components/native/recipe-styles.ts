@@ -329,6 +329,7 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
   margin-right: 0;
 }
 .ss-section.ss-band { background: var(--band); }
+.ss-section.ss-band > .ss-shell { padding-left: 0; padding-right: 0; }
 .ss-section h2 {
   font-family: var(--font-display); font-size: 23px; line-height: 1.25;
   font-weight: 600; letter-spacing: -0.2px; color: var(--text-inverse);
@@ -483,7 +484,7 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-demo-stat span { display: block; margin-top: 2px; font-size: 12px; color: var(--desk-quiet); }
 @media (prefers-reduced-motion: reduce) {
   .ss-demo-scene-upload, .ss-demo-scene-result, .ss-demo-pdf, .ss-demo-upbar span, .ss-demo-stats { animation: none; }
-  .ss-demo-scene-upload { opacity: 0; }
+  .ss-demo-scene-upload { opacity: 0; visibility: hidden; }
   .ss-demo-scene-result, .ss-demo-stats { opacity: 1; }
   .ss-demo-upbar span { width: 100%; }
 }

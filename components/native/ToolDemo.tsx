@@ -11,8 +11,8 @@ import type { CSSProperties } from "react";
 const DEMO_TIMELINE = `
 @keyframes demoPdfIn { 0% { opacity: 0; transform: translateY(-12px) scale(.97); } 7%, 100% { opacity: 1; transform: none; } }
 @keyframes demoUpBar { 0%, 8% { width: 0%; } 26%, 100% { width: 100%; } }
-@keyframes demoSceneUpload { 0%, 26% { opacity: 1; } 30%, 92% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes demoSceneResult { 0%, 30% { opacity: 0; } 34%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demoSceneUpload { 0%, 26% { opacity: 1; visibility: visible; } 30%, 92% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+@keyframes demoSceneResult { 0%, 30% { opacity: 0; visibility: hidden; } 34%, 92% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 `;
 
 const PDF_ROWS = [
