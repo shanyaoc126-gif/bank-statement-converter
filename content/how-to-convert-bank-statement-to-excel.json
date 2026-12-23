@@ -110,7 +110,7 @@
         },
         {
           "title": "Delimiter for CSV",
-          "body": "Comma is the default and some locales expect semicolon. Excel's [Text Import Wizard](https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba) lets you pick the delimiter and date order when a .csv opens as one wide column."
+          "body": "Comma is the default and some locales expect semicolon. Excel's [Text Import Wizard](https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba) lets you pick the delimiter and date order when a CSV opens as one wide column."
         },
         {
           "title": "Your edits ride along",
