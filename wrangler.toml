@@ -47,6 +47,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-3f1444b8-e70-bank-statement.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_3f1444b8-e70"
+WAFFO_STORE_ID = "STO_2iaOR1ZK5XPEtn2UjxRlNL"
 
 [env.production]
 name = "bank-statement-converter"
@@ -73,3 +74,4 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://bankstatementconvert.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_3f1444b8-e70"
+WAFFO_STORE_ID = "STO_2iaOR1ZK5XPEtn2UjxRlNL"
