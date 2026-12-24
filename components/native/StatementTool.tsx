@@ -293,11 +293,13 @@ export default function StatementTool({ strings: t }: { strings: UiStrings }) {
                   <path d="M14 3v4.5h4.5" strokeLinejoin="round" />
                 </svg>
                 <div className="ss-chosen-text">
-                  <div className="ss-chosen-name">{file.name}</div>
+                  <div className="ss-chosen-name" title={file.name}>{file.name}</div>
                   <div className="ss-chosen-meta">{formatSize(file.size)}</div>
                 </div>
-                <label className="ss-quiet" htmlFor="statement-file">{t.chooseFile}</label>
-                <button type="button" className="ss-quiet" onClick={reset}>{t.remove}</button>
+                <div className="ss-chosen-actions">
+                  <label className="ss-quiet" htmlFor="statement-file">{t.chooseFile}</label>
+                  <button type="button" className="ss-quiet" onClick={reset}>{t.remove}</button>
+                </div>
               </div>
             ) : (
               <div
