@@ -256,7 +256,7 @@ async function contact(request, env) {
 
 // ---- Events (POST /api/_site/events, D1: shipsite_events) ----
 
-const WORKER_ONLY_EVENTS = new Set(["checkout_started", "purchase", "refund", "checkout_completed"]);
+const WORKER_ONLY_EVENTS = new Set(["checkout_started", "purchase", "refund", "checkout_completed", "payment_completed", "entitlement_granted", "paid_use"]);
 const EVENT_NAME = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
 async function events(request, env) {

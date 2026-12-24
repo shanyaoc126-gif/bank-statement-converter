@@ -609,6 +609,10 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-plan-soon { font-size: 13px; line-height: 1.5; color: var(--desk-quiet); }
 .ss-plan-soon b { color: var(--desk-body); }
 .ss-plan .ss-primary { align-self: stretch; }
+.ss-plan-account { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; max-width: 640px; }
+.ss-plan-account h3 { font-size: 16px; font-weight: 700; color: var(--desk-body); margin-bottom: 8px; }
+.ss-plan-account ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5; color: var(--desk-body); }
+.ss-plan-note { margin-top: 18px; font-size: 14px; line-height: 1.55; color: var(--desk-quiet); max-width: 62ch; }
 
 /* Contact form */
 .ss-contact-form { display: flex; flex-direction: column; gap: 16px; max-width: 640px; padding-top: 18px; }

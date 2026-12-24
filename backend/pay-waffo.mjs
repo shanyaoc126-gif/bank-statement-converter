@@ -82,23 +82,37 @@ async function waffoGraphQL(env, query, variables) {
 
 // Products carry metadata shipsite_project_id + shipsite_tier_id; the store is
 // this site's own (WAFFO_STORE_ID var), never guessed from the catalog.
-const productCache = new Map();
+const productCache = new WeakMap(); // per env: one Worker deployment has one env
 async function productIdForTier(env, tierId) {
-  const key = `${env.WAFFO_STORE_ID}:${tierId}`;
-  if (productCache.has(key)) return productCache.get(key);
+  let perEnv = productCache.get(env);
+  if (!perEnv) productCache.set(env, (perEnv = new Map()));
+  const key = `${env.WAFFO_STORE_ID}:${env.SHIPSITE_PROJECT_ID}:${tierId}`;
+  if (perEnv.has(key)) return perEnv.get(key);
   const data = await waffoGraphQL(
     env,
     `query($id: String!) { store(id: $id) { subscriptionProducts { id metadata } onetimeProducts { id metadata } } }`,
     { id: env.WAFFO_STORE_ID },
   );
-  const all = [...(data?.store?.subscriptionProducts ?? []), ...(data?.store?.onetimeProducts ?? [])];
+  // A subscription tier can only be fulfilled by a subscription product, a
+  // one-time pack only by a one-time product: a product in the wrong list
+  // (wrong billing interval/kind) is never selected.
+  const tier = PAY_TIERS[tierId];
+  const subs = (data?.store?.subscriptionProducts ?? []).map((p) => ({ p, kind: "subscription" }));
+  const ones = (data?.store?.onetimeProducts ?? []).map((p) => ({ p, kind: "onetime" }));
   const metaOf = (p) => (typeof p.metadata === "string" ? safeJson(p.metadata) : p.metadata) ?? {};
-  const hit = all.find((p) => {
+  const hit = [...subs, ...ones].find(({ p, kind }) => {
     const meta = metaOf(p);
-    return meta.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta.shipsite_tier_id === tierId;
+    return (
+      kind === tier.kind &&
+      meta.shipsite_project_id === env.SHIPSITE_PROJECT_ID &&
+      meta.shipsite_tier_id === tierId
+    );
   });
   const id = hit?.id ?? null;
-  productCache.set(key, id);
+  // Never cache a miss: a missing product means the store's catalog is not
+  // registered yet (or a lookup failed); caching null would pin a 503 until
+  // redeploy. Positives are stable per store/project/tier, so keep them.
+  if (id) perEnv.set(key, id);
   return id;
 }
 const safeJson = (s) => {
@@ -190,7 +204,7 @@ async function payCheckout(request, env, url) {
   if (!tier) return json({ error: "unknown_plan" }, 400);
   const tierId = url.searchParams.get("plan");
   let productId;
-  try { productId = await productIdForTier(env, tierId); } catch { productId = null; }
+  try { productId = await productIdForTier(env, tierId); } catch (e) { productId = null; if (process.env.WAFFO_DEBUG) console.error("[lookup]", e && e.message); }
   if (!productId) return json({ error: "missing_price" }, 503);
 
   // Persist the opaque order BEFORE the redirect: buyer = guest session,
@@ -309,6 +323,8 @@ async function grantIfPaid(env, row) {
     await env.DB.prepare("UPDATE pay_orders SET status = 'paid', provider_order_id = ?, updated_at = ? WHERE id = ? AND status IN ('pending','failed')").bind(order.id, now, row.id).run();
     await recordPayEvent(env, "purchase", row);
     await recordPayEvent(env, "checkout_completed", row);
+    await recordPayEvent(env, "payment_completed", row);
+    await recordPayEvent(env, "entitlement_granted", row, { entitlement: { tier: row.tier, kind: tier.kind, pages: tier.pages, scanned: true, ai_review: true } });
   }
   return true;
 }
@@ -345,7 +361,7 @@ OTVCn1n5pP8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4
 xwIDAQAB
 -----END PUBLIC KEY-----`;
 
-async function verifyWaffoSignature(raw, header) {
+async function verifyWaffoSignature(env, raw, header) {
   if (!header) return false;
   let t = "";
   let v1 = "";
@@ -359,14 +375,17 @@ async function verifyWaffoSignature(raw, header) {
   if (!t || !v1) return false;
   const age = Date.now() - Number(t);
   if (!Number.isFinite(Number(t)) || age > 45 * 60000 || age < -60000) return false;
-  const key = await crypto.subtle.importKey("spki", der(WAFFO_TEST_PUBLIC_KEY).buffer, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  // Waffo's test-environment public key by default; a pinned key (secret or
+  // offline fixture) may override it without changing the scheme.
+  const keyPem = env.PAYMENT_TEST_WEBHOOK_PUBLIC_KEY || WAFFO_TEST_PUBLIC_KEY;
+  const key = await crypto.subtle.importKey("spki", der(keyPem).buffer, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const sigBytes = Uint8Array.from(atob(v1), (c) => c.charCodeAt(0));
   return crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sigBytes, enc.encode(`${t}.${raw}`));
 }
 
 async function payWebhook(request, env) {
   const raw = await request.text();
-  if (!(await verifyWaffoSignature(raw, request.headers.get("x-waffo-signature")))) {
+  if (!(await verifyWaffoSignature(env, raw, request.headers.get("x-waffo-signature")))) {
     return json({ error: "invalid_signature" }, 400);
   }
   let event;

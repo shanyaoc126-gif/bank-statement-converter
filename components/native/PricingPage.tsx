@@ -8,11 +8,15 @@ import type { PageContent, PageSection } from "@/lib/content";
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
 // Pricing: a conventional pricing page — plan cards with a monthly/yearly
-// toggle, the approved comparison table, FAQ. The site launches free-first,
-// so paid plans carry a "coming soon" note instead of checkout controls.
+// toggle, the approved comparison table, FAQ. Paid cards show a "coming soon"
+// line to the public (free-first launch); on the isolated preview an
+// allowlisted tester's hydration turns them into test-checkout controls.
 
 function toCards(section: PageSection): PlanCard[] {
   const items = section.items ?? [];
+  // Card order in the approved copy: free, Pro, Pro yearly, Studio, Studio
+  // yearly, 150-page pack — the buyable tier ids of backend/pay-waffo.mjs.
+  const tiers = [undefined, "pro", "pro-annual", "studio", "studio-annual", "pack-150"];
   return items.map((item, index) => {
     const [name, priceLine] = item.title.split(" – ");
     return {
@@ -24,6 +28,7 @@ function toCards(section: PageSection): PlanCard[] {
       yearly: index === 2 || index === 4,
       pack: index === 5,
       recommended: index === 1 || index === 2,
+      tier: tiers[index],
     };
   });
 }
@@ -46,7 +51,6 @@ export default function PricingPage({ route, content, config }: PageProps) {
             <div className="ss-shell">
               <h2>{plans.title}</h2>
               {plans.body ? <div className="ss-lede">{renderProse(plans.body)}</div> : null}
-              <p className="ss-hint">{t.planComingSoonNote}</p>
               <PricingPlans plans={cards} strings={t} />
             </div>
           </section>

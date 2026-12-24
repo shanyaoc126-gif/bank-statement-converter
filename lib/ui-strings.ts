@@ -93,9 +93,16 @@ const primary = {
   billingMonthly: "Monthly",
   billingAnnual: "Yearly",
   planComingSoon: "Coming soon",
-  planComingSoonNote: "Paid plans are not on sale yet — the free browser converter is the whole product today.",
+  planBuy: "Buy now",
   planRecommended: "Recommended",
   freePlanCta: "Convert a statement now",
+  planAccountTitle: "Your plan",
+  planAccountTier: "Current plan: {tier}",
+  planAccountPages: "Cloud pages remaining: {pages}",
+  planAccountScanned: "Scanned-page recognition",
+  planAccountAi: "AI review pass",
+  planPending: "Payment is still settling. This plan unlocks on this browser as soon as the payment provider confirms it — reload in a moment.",
+  planFailed: "The checkout could not be started. Nothing was charged — please try again.",
 
   // contact form
   contactFormLabel: "Write to us",
