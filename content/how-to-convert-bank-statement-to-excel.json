@@ -18,7 +18,7 @@
     {
       "id": "answer-first",
       "title": "The answer first: three steps",
-      "body": "The short answer to how to convert bank statement PDF to Excel is the loop below: test the file, reconcile the balance, export. Each step gets its own section here with the detail that decides whether the spreadsheet matches the paper statement.",
+      "body": "The short answer to how to convert bank statement PDF to Excel is the loop below: test the file, reconcile the balance, export. Each step gets its own section here with the detail that decides whether the spreadsheet matches the paper statement. For a plain overview of the tool, its privacy model and who it serves, see [About Bank Statement Converter](/about/).",
       "steps": [
         {
           "title": "Test the file",

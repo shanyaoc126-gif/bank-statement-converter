@@ -42,7 +42,7 @@
       "copyContractRef": "copy:04c6c881844e11eee541512ece7edb8459e7c5ee8c8c1963784d54ca8f3de053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/pricing/",
@@ -244,7 +244,7 @@
       "description": "Turn a bank statement PDF into an Excel spreadsheet in three steps: check the PDF type, convert in your browser, verify the balance. Free, no sign up, no upload.",
       "index": true,
       "navLabel": "PDF to Excel Guide",
-      "lastModified": "2026-12-17",
+      "lastModified": "2026-12-24",
       "canonical": "/how-to-convert-bank-statement-to-excel/"
     }
   ],
