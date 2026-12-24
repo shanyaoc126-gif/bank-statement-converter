@@ -10,6 +10,8 @@
 
 const JSON_HDRS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
+import { handlePayRequest, payEntitlement, consumePaidUse } from "./pay-waffo.mjs";
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: JSON_HDRS });
 }
@@ -116,8 +118,11 @@ async function googleCallback(request, env, url) {
 const MAX_SCANNED_BYTES = 10 * 1024 * 1024;
 
 async function convertScanned(request, env) {
-  const account = await sessionAccount(env, request);
-  if (!account) return json({ error: "auth_required" }, 401);
+  // Paid lane: an active paid entitlement (subscription or one-off pages) unlocks
+  // scanned/AI conversion without sign-in; otherwise the signed-in account path applies.
+  const entitlement = await payEntitlement(env, request);
+  const account = entitlement ? null : await sessionAccount(env, request);
+  if (!entitlement && !account) return json({ error: "auth_required" }, 401);
   if (!env.OPENROUTER_API_KEY) return json({ error: "openrouter_not_connected" }, 503);
   let form;
   try {
@@ -133,9 +138,17 @@ async function convertScanned(request, env) {
   const head = String.fromCharCode(...new Uint8Array(await file.slice(0, 4).arrayBuffer()));
   if (head !== "%PDF") return json({ error: "not_a_scanned_pdf" }, 422);
   const period = new Date().toISOString().slice(0, 7);
-  const allowance = await env.DB.prepare("SELECT pages_used, pages_limit FROM usage_allowances WHERE account_id = ? AND period = ?").bind(account.id, period).first();
-  if (!allowance || allowance.pages_used + pages > allowance.pages_limit) {
-    return json({ error: "page_allowance_exhausted", pages_used: allowance?.pages_used ?? 0, pages_limit: allowance?.pages_limit ?? 0 }, 402);
+  let pagesRemaining = null;
+  if (entitlement) {
+    pagesRemaining = entitlement.pagesRemaining;
+    if (pagesRemaining !== null && pagesRemaining < pages) {
+      return json({ error: "page_allowance_exhausted", pages_remaining: pagesRemaining, tier: entitlement.tier }, 402);
+    }
+  } else {
+    const allowance = await env.DB.prepare("SELECT pages_used, pages_limit FROM usage_allowances WHERE account_id = ? AND period = ?").bind(account.id, period).first();
+    if (!allowance || allowance.pages_used + pages > allowance.pages_limit) {
+      return json({ error: "page_allowance_exhausted", pages_used: allowance?.pages_used ?? 0, pages_limit: allowance?.pages_limit ?? 0 }, 402);
+    }
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
@@ -160,6 +173,10 @@ async function convertScanned(request, env) {
     transactions = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).transactions ?? [];
   } catch {
     return json({ error: "cloud_lane_failed" }, 502);
+  }
+  if (entitlement) {
+    await consumePaidUse(env, request, pages);
+    return json({ pages, transactions, paid: true, tier: entitlement.tier });
   }
   await env.DB.prepare("UPDATE usage_allowances SET pages_used = pages_used + ? WHERE account_id = ? AND period = ?").bind(pages, account.id, period).run();
   return json({ pages, transactions });
@@ -271,6 +288,10 @@ async function events(request, env) {
 export async function handleApiRequest(request, env) {
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/api/")) return null;
+  // The paid checkout lane (status, tester, checkout, return, webhook, plan)
+  // answers before the legacy sign-in-era stubs below it.
+  const pay = await handlePayRequest(request, env, url);
+  if (pay) return pay;
   const route = `${request.method} ${url.pathname.replace(/\/+$/, "") || "/"}`;
   try {
     switch (route) {
