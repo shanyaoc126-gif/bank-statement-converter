@@ -26,24 +26,26 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="ss-shell ss-hero-head">
-          <h1 className="ss-hero-kicker">{content.h1}</h1>
-          <p className="ss-hero-display">{t.heroDisplay}</p>
-          {content.updatedAt ? <UpdatedLine date={content.updatedAt} /> : null}
-        </div>
-        <div className="ss-shell" id="convert">
-          <div className="ss-hero-split">
-            <div className="ss-hero-tool">
-              <StatementTool strings={t} />
-            </div>
-            <div className="ss-hero-demo">
-              <ToolDemo />
+        <section className="ss-hero">
+          <div className="ss-shell ss-hero-head">
+            <p className="ss-hero-kicker">{t.heroDisplay}</p>
+            <h1 className="ss-hero-display">{content.h1}</h1>
+            {content.updatedAt ? <UpdatedLine date={content.updatedAt} /> : null}
+          </div>
+          <div className="ss-shell" id="convert">
+            <div className="ss-hero-split">
+              <div className="ss-hero-tool">
+                <StatementTool strings={t} />
+              </div>
+              <div className="ss-hero-demo">
+                <ToolDemo />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="ss-shell ss-hero-intro">
-          <p>{renderInline(content.heroText)}</p>
-        </div>
+          <div className="ss-shell ss-hero-intro">
+            <p>{renderInline(content.heroText)}</p>
+          </div>
+        </section>
         {content.sections.map((section, index) =>
           SPLIT_SECTIONS.includes(section.id) ? (
             <HomeSplitSection

@@ -131,13 +131,13 @@ main > .ss-shell.ss-back-tool > .ss-cta-row { margin-left: -23px; }
 
 /* Hero */
 .ss-hero-head { padding-top: 30px; padding-bottom: 16px; padding-left: 0; padding-right: 0; }
-.ss-hero-kicker { font-size: 14.5px; font-weight: 500; color: var(--on-navy-soft); }
-.ss-hero-display {
-  font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px);
+.ss-hero .ss-hero-kicker { font-size: 14.5px; font-weight: 500; color: var(--on-navy-soft); }
+.ss-hero .ss-hero-display {
+  font-family: var(--font-display); font-size: var(--text-display);
   line-height: 1.14; font-weight: 600; letter-spacing: -0.4px;
   color: var(--text-inverse); text-wrap: balance;
 }
-main > .ss-shell.ss-hero-intro { padding-top: var(--ss-section); text-align: center; }
+.ss-hero > .ss-shell.ss-hero-intro { padding-top: var(--ss-section); text-align: center; }
 main > .ss-section.ss-closing { padding-top: var(--ss-section); }
 .ss-hero-intro p { max-width: 74ch; margin: 0 auto; color: var(--on-navy-muted); font-size: 15.5px; text-wrap: pretty; }
 
@@ -182,11 +182,11 @@ button.ss-secondary:active { background: #F0E9DB; }
 /* One card with a visible edge (390px post-launch finding): the warm line
    token alone vanished against the #FDFBF7 ground, so the card carries the
    stronger line plus a soft shadow; the demo card keeps its matched rhythm. */
-.ss-tool { background: var(--surface); color: var(--desk-body); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(58, 50, 43, .05), 0 10px 30px rgba(58, 50, 43, .08); }
+.ss-tool { container-type: inline-size; background: var(--surface); color: var(--desk-body); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(58, 50, 43, .05), 0 10px 30px rgba(58, 50, 43, .08); }
 .ss-tool-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; padding: 24px; align-items: start; }
 .ss-tool-body.is-landing { grid-template-columns: minmax(0, 1fr); }
 .ss-tool-body.is-landing .ss-drop { align-self: center; width: min(100%, 460px); }
-.ss-tool-part { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ss-tool-part { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 100%; }
 
 /* Choose-file zone */
 .ss-drop {
@@ -198,16 +198,15 @@ button.ss-secondary:active { background: #F0E9DB; }
 .ss-drop:hover { border-color: var(--primary); background: var(--surface-alt); }
 .ss-drop:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
 .ss-drop.is-dragover { border-color: var(--accent-strong); background: var(--accent-soft); }
-/* With a file chosen the zone stops being a tall drop target and becomes one
-   row: chip + Remove/Choose controls side by side, the file name free to wrap
-   to a second line (never one glyph per line). min-block-size:0 beats the
-   hero's landing drop height (frame.css) now that nothing is being dropped. */
+/* With a file chosen the zone becomes a compact file card. Its contents may
+   wrap inside the card, never outside it; the two file actions stay together. */
 .ss-drop.has-file {
   display: flex; flex-direction: row; flex-wrap: wrap; align-items: center;
   justify-content: center; gap: 12px; text-align: left;
+  width: 100%; min-width: 0; max-width: 100%;
   min-block-size: 0; padding: 16px 18px;
 }
-.ss-drop.has-file .ss-chosen { flex: 1 1 auto; min-inline-size: min(100%, 18rem); }
+.ss-drop.has-file .ss-chosen { flex: 1 1 0; }
 .ss-drop-lead { font-size: 16px; font-weight: 600; color: var(--desk-body); }
 .ss-drop-or { font-size: 15px; color: var(--desk-quiet); }
 /* Landing face: a plain block would leave the "Choose file" control and hint
@@ -222,12 +221,21 @@ button.ss-secondary:active { background: #F0E9DB; }
 .ss-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Chosen file chip */
-.ss-chosen { display: flex; align-items: center; gap: 12px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+.ss-chosen {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  width: 100%; min-width: 0; max-width: 100%;
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+}
 .ss-chosen-icon { color: var(--primary); flex: none; }
-.ss-chosen-text { min-inline-size: 0; flex: 1 1 auto; }
-.ss-chosen-name { font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; white-space: normal; }
+.ss-chosen-text { min-width: 0; min-inline-size: 0; flex: 1 1 10rem; }
+.ss-chosen-name {
+  font-weight: 600; font-size: 14.5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  overflow-wrap: normal; word-break: normal;
+}
 .ss-chosen-meta { color: var(--desk-quiet); font-size: 13px; margin-top: 2px; }
-.ss-chosen .ss-quiet { margin-left: auto; flex: none; }
+.ss-chosen-actions { display: flex; flex-flow: row nowrap; align-items: center; gap: 10px; flex: none; white-space: nowrap; }
+.ss-chosen-actions .ss-quiet { margin-left: 0; flex: none; white-space: nowrap; }
 
 /* Progress */
 .ss-progress { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
@@ -241,8 +249,8 @@ button.ss-secondary:active { background: #F0E9DB; }
 .ss-steps li.done::before { content: "\2713"; color: var(--primary); font-weight: 700; font-size: 12px; }
 
 /* Result */
-.ss-result { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.ss-recon { display: flex; flex-wrap: wrap; gap: 8px; }
+.ss-result { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 100%; }
+.ss-recon { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
 .ss-recon > div { background: #F7F2E8; border-radius: 9px; padding: 8px 12px 9px; }
 .ss-recon span { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
 .ss-recon b { display: block; font-size: 14.5px; color: var(--desk-body); font-variant-numeric: tabular-nums; margin-top: 2px; }
@@ -254,7 +262,7 @@ button.ss-secondary:active { background: #F0E9DB; }
 .ss-seal.is-idle { background: #F0E9DB; color: var(--desk-quiet); }
 
 /* Result table */
-.ss-tablewrap { overflow: auto; max-height: 240px; background: var(--surface-soft); border-radius: 10px; }
+.ss-tablewrap { overflow: auto; max-height: 240px; min-width: 0; max-width: 100%; overscroll-behavior-inline: contain; background: var(--surface-soft); border-radius: 10px; -webkit-overflow-scrolling: touch; }
 table.ss-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .ss-table th {
   position: sticky; top: 0; z-index: 1; background: #F5EFE4; color: var(--desk-quiet);
@@ -278,7 +286,7 @@ td.is-debit .ss-cell { color: var(--bad); }
 td.is-credit .ss-cell { color: var(--ok-ink); }
 
 /* Exports and more options */
-.ss-exports { display: flex; flex-wrap: wrap; gap: 10px; }
+.ss-exports { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; max-width: 100%; }
 .ss-export-hint { font-size: 13px; line-height: 1.5; color: var(--desk-quiet); }
 .ss-tool-more { margin-top: 2px; align-self: center; text-align: center; }
 .ss-tool-more summary { cursor: pointer; color: var(--primary); font-size: 14px; font-weight: 600; padding: 9px 2px; border-radius: 6px; text-align: center; }
@@ -312,7 +320,7 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
    (post-launch finding: the who-for text column sat 27px left of it). */
 /* One left edge for every section (x=120 at 1440, post-launch finding: two
    sections sat 40px right of the other six). */
-.ss-hero-head ~ .ss-section > .ss-shell {
+.ss-hero ~ .ss-section > .ss-shell {
   max-width: min(1120px, 100% - 2 * var(--ss-gutter, 24px));
   margin-left: max(var(--ss-gutter, 24px), calc((100% - var(--ss-feature, 1200px)) / 2));
   margin-right: 0;

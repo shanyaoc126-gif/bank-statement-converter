@@ -142,13 +142,13 @@ main > .ss-shell.ss-back-tool > .ss-cta-row { margin-left: -23px; }
 
 /* Hero */
 .ss-hero-head { padding-top: 30px; padding-bottom: 16px; padding-left: 0; padding-right: 0; }
-.ss-hero-kicker { font-size: 14.5px; font-weight: 500; color: var(--on-navy-soft); }
-.ss-hero-display {
-  font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px);
+.ss-hero .ss-hero-kicker { font-size: 14.5px; font-weight: 500; color: var(--on-navy-soft); }
+.ss-hero .ss-hero-display {
+  font-family: var(--font-display); font-size: var(--text-display);
   line-height: 1.14; font-weight: 600; letter-spacing: -0.4px;
   color: var(--text-inverse); text-wrap: balance;
 }
-main > .ss-shell.ss-hero-intro { padding-top: var(--ss-section); text-align: center; }
+.ss-hero > .ss-shell.ss-hero-intro { padding-top: var(--ss-section); text-align: center; }
 main > .ss-section.ss-closing { padding-top: var(--ss-section); }
 .ss-hero-intro p { max-width: 74ch; margin: 0 auto; color: var(--on-navy-muted); font-size: 15.5px; text-wrap: pretty; }
 
@@ -331,7 +331,7 @@ td.is-credit .ss-cell { color: var(--ok-ink); }
    (post-launch finding: the who-for text column sat 27px left of it). */
 /* One left edge for every section (x=120 at 1440, post-launch finding: two
    sections sat 40px right of the other six). */
-.ss-hero-head ~ .ss-section > .ss-shell {
+.ss-hero ~ .ss-section > .ss-shell {
   max-width: min(1120px, 100% - 2 * var(--ss-gutter, 24px));
   margin-left: max(var(--ss-gutter, 24px), calc((100% - var(--ss-feature, 1200px)) / 2));
   margin-right: 0;
