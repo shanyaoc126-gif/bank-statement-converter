@@ -3,16 +3,18 @@ import type { CSSProperties } from "react";
 // The hero demo (owner request: tool left, a *simplified* "upload -> result"
 // animation right, modelled on the reference site's demo video). One mock
 // bank statement PDF page slides into the upload zone with a brief progress
-// bar, then the view cross-fades straight to the finished result: a clean
-// transaction table plus an export badge and the result counters. Pure
-// CSS/SVG on one shared timeline (var(--demo-t)); no video, no audio, no
-// JavaScript; the whole card is decorative (aria-hidden) and described once
-// by the wrapper's aria-label. Reduced motion shows the final frame.
+// bar, then the view cross-fades to the finished XLSX table and its CSV
+// equivalent, with the result counters below. Pure CSS/SVG on one shared
+// timeline (var(--demo-t)); no video, no audio, no JavaScript; the whole card
+// is decorative (aria-hidden) and described once by the wrapper's aria-label.
+// Reduced motion shows the final CSV frame.
 const DEMO_TIMELINE = `
 @keyframes demoPdfIn { 0% { opacity: 0; transform: translateY(-12px) scale(.97); } 7%, 100% { opacity: 1; transform: none; } }
-@keyframes demoUpBar { 0%, 8% { width: 0%; } 26%, 100% { width: 100%; } }
-@keyframes demoSceneUpload { 0%, 26% { opacity: 1; } 30%, 92% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes demoSceneResult { 0%, 30% { opacity: 0; } 34%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demoUpBar { 0%, 8% { width: 0%; } 22%, 100% { width: 100%; } }
+@keyframes demoSceneUpload { 0%, 22% { opacity: 1; } 26%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes demoSceneResult { 0%, 22% { opacity: 0; } 26%, 52% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes demoSceneCsv { 0%, 52% { opacity: 0; } 56%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes demoSceneStats { 0%, 22% { opacity: 0; } 26%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
 `;
 
 const PDF_ROWS = [
@@ -30,12 +32,21 @@ const RESULT_ROWS = [
   ["Jun 15", "ATM withdrawal", "-60.00", false],
 ];
 
+// Render the CSV as ordinary page text, using the table's first three rows
+// verbatim so the two output scenes cannot drift apart.
+const CSV_TEXT = [
+  "Date,Description,Amount",
+  ...RESULT_ROWS.slice(0, 3).map((row) =>
+    row.slice(0, 3).map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","),
+  ),
+].join("\n");
+
 export default function ToolDemo() {
   return (
     <div
       className="ss-demo"
       role="img"
-      aria-label="Animated preview of the converter: a sample bank statement PDF is uploaded, and the finished result appears right away — a clean transaction table exported to statement.xlsx, with 3 pages, 71 transactions and a passed balance check."
+      aria-label="Animated preview of the converter: a sample bank statement PDF is uploaded, and the finished result appears right away — a clean transaction table exported to statement.xlsx and statement.csv, with 3 pages, 71 transactions and a passed balance check."
       style={{ "--demo-t": "9s" } as CSSProperties}
     >
       <style>{DEMO_TIMELINE}</style>
@@ -73,6 +84,10 @@ export default function ToolDemo() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="ss-demo-scene ss-demo-scene-csv">
+            <div className="ss-demo-export">Exported to statement.csv</div>
+            <pre className="ss-demo-csv">{CSV_TEXT}</pre>
           </div>
         </div>
         <div className="ss-demo-stats">

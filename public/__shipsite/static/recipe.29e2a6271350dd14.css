@@ -464,14 +464,21 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-demo-upbar { height: 7px; border-radius: 999px; background: #F0E9DB; overflow: hidden; }
 .ss-demo-upbar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; animation: demoUpBar var(--demo-t) infinite; }
 .ss-demo-scene-result { display: flex; flex-direction: column; gap: 10px; animation: demoSceneResult var(--demo-t) infinite; }
+.ss-demo-scene-csv { display: flex; flex-direction: column; gap: 10px; animation: demoSceneCsv var(--demo-t) infinite; }
 .ss-demo-export { align-self: flex-start; background: var(--ok-soft); color: var(--ok-ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.ss-demo-csv {
+  flex: 1 1 auto; min-width: 0; max-width: 100%; margin: 0; padding: 14px;
+  overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-alt);
+  color: var(--desk-body); font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px; line-height: 1.9; white-space: pre; tab-size: 2;
+}
 .ss-demo-table { width: 100%; border-collapse: collapse; }
 .ss-demo-table th { text-align: left; font-size: 13px; font-weight: 700; color: var(--desk-quiet); background: #F5EFE4; padding: 7px 9px; }
 .ss-demo-table th:last-child, .ss-demo-table td:last-child { text-align: right; }
 .ss-demo-table td { border-top: 1px solid var(--line); padding: 6px 9px; font-size: 13px; color: var(--desk-body); font-variant-numeric: tabular-nums; }
 .ss-demo-table td.neg { color: var(--bad); }
 .ss-demo-table td.pos { color: var(--ok-ink); font-weight: 600; }
-.ss-demo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; animation: demoSceneResult var(--demo-t) infinite; }
+.ss-demo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; animation: demoSceneStats var(--demo-t) infinite; }
 .ss-demo-stat {
   background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px;
   padding: 10px 8px; text-align: center;
@@ -479,9 +486,9 @@ a.ss-cta-ghost:hover { background: var(--surface-alt); border-color: var(--prima
 .ss-demo-stat strong { display: block; font-size: 20px; line-height: 1.2; color: var(--primary); font-variant-numeric: tabular-nums; }
 .ss-demo-stat span { display: block; margin-top: 2px; font-size: 12px; color: var(--desk-quiet); }
 @media (prefers-reduced-motion: reduce) {
-  .ss-demo-scene-upload, .ss-demo-scene-result, .ss-demo-pdf, .ss-demo-upbar span, .ss-demo-stats { animation: none; }
-  .ss-demo-scene-upload { opacity: 0; }
-  .ss-demo-scene-result, .ss-demo-stats { opacity: 1; }
+  .ss-demo-scene-upload, .ss-demo-scene-result, .ss-demo-scene-csv, .ss-demo-pdf, .ss-demo-upbar span, .ss-demo-stats { animation: none; }
+  .ss-demo-scene-upload, .ss-demo-scene-result { opacity: 0; }
+  .ss-demo-scene-csv, .ss-demo-stats { opacity: 1; }
   .ss-demo-upbar span { width: 100%; }
 }
 
