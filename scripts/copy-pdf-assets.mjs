@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Platform-owned build helper. Non-PDF sites do not ship these extra assets.
@@ -13,6 +13,15 @@ function importsPdf(directory) {
   }
   return false;
 }
+function copyDirectory(source, target) {
+  mkdirSync(target, { recursive: true });
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    const sourcePath = join(source, entry.name);
+    const targetPath = join(target, entry.name);
+    if (entry.isDirectory()) copyDirectory(sourcePath, targetPath);
+    else if (entry.isFile()) copyFileSync(sourcePath, targetPath);
+  }
+}
 const root = process.cwd();
 if (["app", "components", "lib"].some(directory => importsPdf(join(root, directory)))) {
   const packageRoot = join(root, "node_modules", "pdfjs-dist");
@@ -25,7 +34,7 @@ if (["app", "components", "lib"].some(directory => importsPdf(join(root, directo
     if (!statSync(source).isDirectory()) throw new Error(`Missing PDF engine resource directory: ${name}`);
   }
   mkdirSync(target, { recursive: true });
-  for (const name of resources) cpSync(join(packageRoot, name), join(target, name), { recursive: true, force: true });
+  for (const name of resources) copyDirectory(join(packageRoot, name), join(target, name));
   writeFileSync(join(target, "engine-version.json"), JSON.stringify({ package: "pdfjs-dist", version: pkg.version, resources }));
   console.log(`PDF engine resources prepared from pdfjs-dist ${pkg.version}`);
 } else {
