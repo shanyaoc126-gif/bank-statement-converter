@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1146 >>
+stream
+BT
+/F1 9 Tf
+14 TL
+72 720 Td
+(RIVERSIDE COMMUNITY BANK) Tj T*
+(412 Harbor Road, Springfield  -  Member FDIC) Tj T*
+(Business Checking Statement) Tj T*
+(Account number: 0004127893) Tj T*
+(Statement period: January 2026) Tj T*
+(Page 1 of 1) Tj T*
+() Tj T*
+(Date   Description   Amount   Balance) Tj T*
+(01/02/2026   Deposit - payroll ACME Corp   2,418.50 CR   2,418.50) Tj T*
+(01/03/2026   Card purchase Riverside Cafe   34.20   2,384.30) Tj T*
+(01/05/2026   Direct deposit - invoice payment   1,200.00 CR   3,584.30) Tj T*
+(01/07/2026   Card purchase Hardware Supply Co   89.99   3,494.31) Tj T*
+(01/09/2026   Monthly service fee   5.00   3,489.31) Tj T*
+(01/12/2026   ATM withdrawal Main Street   60.00   3,429.31) Tj T*
+(01/14/2026   Refund Online Retailer   23.49 CR   3,452.80) Tj T*
+(01/16/2026   Card purchase Office Supply Depot   112.64   3,340.16) Tj T*
+(01/18/2026   Wire transfer - received   850.00 CR   4,190.16) Tj T*
+(01/21/2026   Check payment Water Utility   76.40   4,113.76) Tj T*
+(01/23/2026   Card purchase Gas Station   45.00) Tj T*
+() Tj T*
+(Questions about this statement? Call the number on the back of your card.) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1509
+%%EOF

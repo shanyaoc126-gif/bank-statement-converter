@@ -1,0 +1,156 @@
+{
+  "h1": "Pricing for bank statement conversion",
+  "title": "Pricing – Bank Statement Converter",
+  "description": "Free browser conversion for text-based statements; paid cloud plans from $7 a month for scanned pages, AI review and a monthly page allowance. One-time packs available.",
+  "updatedAt": "30 December 2026",
+  "heroText": "Text-based PDFs convert free in your browser, with no account and no upload. Pay only when you need a scanned statement read or an AI review pass.",
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Four ways to use the converter",
+      "body": "Free covers text-based PDFs. Pro and Studio add cloud pages for scans and AI review. The 150-page pack is a one-time purchase for occasional cloud use.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "Text-based PDF conversion in your browser. No account, no upload, no per-use cap; up to 100 pages a file. CSV, XLSX and OFX export included."
+        },
+        {
+          "title": "Pro – $7 a month",
+          "body": "Scanned statements, converted. 200 cloud pages a month for scanned-page recognition and AI review, batch conversion for up to 10 files, and QBO export."
+        },
+        {
+          "title": "Pro yearly – $5.83 a month",
+          "body": "Billed $70 once a year instead of monthly: two months cheaper than paying month by month."
+        },
+        {
+          "title": "Studio – $24 a month",
+          "body": "Your whole client list, one pass. 800 cloud pages a month, batch conversion for up to 100 files, QBO and Xero export, and priority support."
+        },
+        {
+          "title": "Studio yearly – $20 a month",
+          "body": "Billed $240 once a year instead of monthly: two months cheaper than paying month by month."
+        },
+        {
+          "title": "150-Page Pack – $9.99 once",
+          "body": "150 cloud pages that never expire. About 6.7¢ a page, for occasional scanned statements without a subscription."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What each plan includes",
+      "body": "Cloud pages are used only for scanned-page recognition and AI review. Browser conversion of text-based PDFs stays free on every plan.",
+      "tables": [
+        {
+          "headers": [
+            "Feature",
+            "Free",
+            "Pro",
+            "Studio"
+          ],
+          "rows": [
+            [
+              "Price",
+              "$0",
+              "$7/mo",
+              "$24/mo"
+            ],
+            [
+              "Annual option",
+              "—",
+              "$70/yr ($5.83/mo)",
+              "$240/yr ($20/mo)"
+            ],
+            [
+              "Text-based PDF conversion",
+              "Unlimited, in your browser",
+              "Unlimited, in your browser",
+              "Unlimited, in your browser"
+            ],
+            [
+              "Cloud pages for scans and AI review",
+              "Not included",
+              "200 pages/mo",
+              "800 pages/mo"
+            ],
+            [
+              "Batch conversion",
+              "One file at a time",
+              "Up to 10 files",
+              "Up to 100 files"
+            ],
+            [
+              "Exports",
+              "CSV, XLSX, OFX",
+              "CSV, XLSX, OFX, QBO",
+              "CSV, XLSX, OFX, QBO, Xero"
+            ],
+            [
+              "Support",
+              "Email",
+              "Email",
+              "Priority email"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the free converter really free?",
+      "a": "Yes. Text-based PDFs are parsed on your device, so there is no cloud processing cost and no usage counter. You can convert as many files as you need, up to 100 pages a file, and export CSV, XLSX or OFX without an account."
+    },
+    {
+      "q": "What uses a cloud page?",
+      "a": "A cloud page is used when a scanned page needs recognition or when you choose the AI review pass. Ordinary text-based PDF conversion does not use cloud pages. Pro includes 200 cloud pages a month and Studio includes 800."
+    },
+    {
+      "q": "Do pack pages expire?",
+      "a": "No. The 150-page pack is a one-time purchase and its cloud pages do not expire. It suits occasional scanned statements when a monthly subscription would be more than you need."
+    },
+    {
+      "q": "Can I cancel a subscription?",
+      "a": "Yes. Cancel any time and the plan returns to Free at the end of the paid period. Pack pages you already bought remain available and do not expire. See the terms for the refund policy."
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Convert a statement free",
+      "href": "/"
+    },
+    {
+      "label": "Questions about a plan? Contact us",
+      "href": "/contact/"
+    }
+  ],
+  "schema": {
+    "offers": [
+      {
+        "name": "Pro",
+        "price": "7",
+        "priceCurrency": "USD"
+      },
+      {
+        "name": "Pro yearly",
+        "price": "70",
+        "priceCurrency": "USD"
+      },
+      {
+        "name": "Studio",
+        "price": "24",
+        "priceCurrency": "USD"
+      },
+      {
+        "name": "Studio yearly",
+        "price": "240",
+        "priceCurrency": "USD"
+      },
+      {
+        "name": "150-Page Pack",
+        "price": "9.99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}

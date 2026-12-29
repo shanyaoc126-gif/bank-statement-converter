@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+
+/* Reading comfort (owner request, release quality report): body copy 16px or more on
+   every page, nothing meant to be read below 13px. The type scale's two smallest
+   steps get floors; reading paragraphs and list items take the body size. */
+:root {
+  --step--1: max(0.9375rem, clamp(0.8333rem, 0.8086rem + 0.1016vw, 0.9rem));
+  --step--2: max(0.8125rem, var(--step--2-base, 0.7813rem));
+}
+main :is(p, li, dd, dt, summary, blockquote):not(.ss-toc *, .ss-updated, .ss-doc-meta) {
+  font-size: 1rem;
+}
+/* The guide's reading text: step and item paragraphs and the hint under the h1
+   get a measure of about 45-75 characters a line (full width on a phone). */
+main :is(.ss-steps-flow, .ss-cols) :is(p, li),
+.ss-doc-head > .ss-hint {
+  max-inline-size: 36rem;
+}
+/* Space between the hint under the guide's h1 and the next paragraph. */
+.ss-doc-head > .ss-hint {
+  margin-block-end: 0.5em;
+}
+@media (min-width: 48rem) {
+  main :is(.ss-steps-flow, .ss-cols) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phones: the header nav wraps its links instead of running past the viewport. */
+@media (max-width: 47.99rem) {
+  .ss-header .ss-nav { flex-wrap: wrap; min-inline-size: 0; margin-inline: auto; justify-content: center; row-gap: 4px; }
+}
