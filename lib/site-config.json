@@ -244,8 +244,52 @@
       "description": "Turn a bank statement PDF into an Excel spreadsheet in three steps: check the PDF type, convert in your browser, verify the balance. Free, no sign up, no upload.",
       "index": true,
       "navLabel": "PDF to Excel Guide",
-      "lastModified": "2026-12-24",
+      "lastModified": "2027-01-02",
       "canonical": "/how-to-convert-bank-statement-to-excel/"
+    },
+    {
+      "path": "/bank-statement-to-excel/",
+      "contentKey": "bank-statement-to-excel",
+      "role": "guide",
+      "title": "Bank Statement to Excel - Free Browser Converter",
+      "description": "Convert a bank statement to Excel free in your browser. Text-based PDFs, no sign-up, no upload; export Date, Description, Amount and Balance as .xlsx.",
+      "index": true,
+      "navLabel": "Bank Statement to Excel",
+      "lastModified": "2027-01-02",
+      "canonical": "/bank-statement-to-excel/"
+    },
+    {
+      "path": "/bank-statement-to-csv/",
+      "contentKey": "bank-statement-to-csv",
+      "role": "guide",
+      "title": "Bank Statement to CSV - Free Converter in Your Browser",
+      "description": "Convert a PDF bank statement to a clean CSV file in your browser. Free for text-based statements, no sign-up, no upload, with signed amounts and delimiter options.",
+      "index": true,
+      "navLabel": "Bank Statement to CSV",
+      "lastModified": "2027-01-02",
+      "canonical": "/bank-statement-to-csv/"
+    },
+    {
+      "path": "/bank-statement-to-excel-software/",
+      "contentKey": "bank-statement-to-excel-software",
+      "role": "guide",
+      "title": "Bank Statement to Excel Software: Free vs Paid Options",
+      "description": "Compare bank statement to Excel software: free in-browser conversion for text PDFs, bank exports, spreadsheet tools and paid OCR plans for scanned statements.",
+      "index": true,
+      "navLabel": "Excel Software Comparison",
+      "lastModified": "2027-01-02",
+      "canonical": "/bank-statement-to-excel-software/"
+    },
+    {
+      "path": "/bank-statement-to-excel-sheet/",
+      "contentKey": "bank-statement-to-excel-sheet",
+      "role": "guide",
+      "title": "Bank Statement to Excel Sheet - Convert and Check It",
+      "description": "Turn a PDF bank statement into an Excel sheet with Date, Description, Amount and Balance columns, then check totals with a simple running-balance formula.",
+      "index": true,
+      "navLabel": "Excel Sheet Workflow",
+      "lastModified": "2027-01-02",
+      "canonical": "/bank-statement-to-excel-sheet/"
     }
   ],
   "nav": [
@@ -1092,12 +1136,33 @@
           "href": "/pricing/"
         },
         {
-          "label": "PDF to Excel Guide",
-          "href": "/how-to-convert-bank-statement-to-excel/"
-        },
-        {
           "label": "About",
           "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Bank Statement to Excel",
+          "href": "/bank-statement-to-excel/"
+        },
+        {
+          "label": "Bank Statement to CSV",
+          "href": "/bank-statement-to-csv/"
+        },
+        {
+          "label": "Excel Software Comparison",
+          "href": "/bank-statement-to-excel-software/"
+        },
+        {
+          "label": "Excel Sheet Workflow",
+          "href": "/bank-statement-to-excel-sheet/"
+        },
+        {
+          "label": "PDF to Excel Step-by-Step",
+          "href": "/how-to-convert-bank-statement-to-excel/"
         }
       ]
     },

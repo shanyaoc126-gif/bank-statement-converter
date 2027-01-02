@@ -155,6 +155,11 @@
           "body": "Xero imports statements one bank account at a time. Its [import and mapping guide](https://central.xero.com/s/article/Import-and-map-bank-statements) lists which columns the template expects and how dates must read."
         }
       ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Related bank statement conversion guides",
+      "body": "Pick the next step by output format or by the kind of PDF you have. [Bank statement to Excel](/bank-statement-to-excel/) covers the free browser converter and workbook checks. [Bank statement to CSV](/bank-statement-to-csv/) covers delimiters and accounting imports. [Bank statement to Excel software](/bank-statement-to-excel-software/) compares free and paid options, and [bank statement to Excel sheet](/bank-statement-to-excel-sheet/) shows how to format the rows as an Excel table with a running-balance formula."
     }
   ],
   "faq": [
@@ -171,5 +176,5 @@
       "answer": "Yes. The parser reads page by page and keeps the rows in order, so the running balance stays continuous across page breaks — that continuity is exactly what the balance check in step 2 relies on."
     }
   ],
-  "updatedAt": "2026-12-19"
+  "updatedAt": "2027-01-02"
 }

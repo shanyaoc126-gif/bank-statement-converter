@@ -1,0 +1,177 @@
+{
+  "updatedAt": "2027-01-02",
+  "h1": "Bank Statement to Excel Sheet: From PDF to Checked Spreadsheet",
+  "toolHint": "Start with the [in-browser converter](/) - it builds the editable Date, Description, Amount and Balance rows this sheet workflow checks.",
+  "heroText": "A bank statement Excel sheet is more useful than a raw transaction dump when it has clean columns and a balance check you can scan in seconds. Here is how to turn a text-based PDF statement into a spreadsheet, format it as a table, and add a formula that catches a bad row before you file it.",
+  "ctas": [
+    {
+      "label": "Convert to an Excel sheet",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the CSV guide",
+      "href": "/bank-statement-to-csv/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer-first",
+      "title": "The short answer: three steps",
+      "body": "The browser converter gives you the rows; Excel gives you the table and the check. You do not need a macro or an add-in.",
+      "steps": [
+        {
+          "title": "Convert the statement PDF",
+          "body": "Use the [free converter](/) on a text-based PDF and inspect the preview. Fix any date, description or amount that landed in the wrong cell."
+        },
+        {
+          "title": "Export the .xlsx workbook",
+          "body": "Download the workbook and open it in Excel. The header row is Date, Description, Amount and optional Balance; each transaction is one row with numeric amounts."
+        },
+        {
+          "title": "Format as a table and check totals",
+          "body": "Select the range, press Ctrl+T on Windows or Command+T on a Mac, tick the header row, then add the running-balance check below."
+        }
+      ]
+    },
+    {
+      "id": "what-a-good-sheet-looks-like",
+      "title": "What a clean bank statement sheet looks like",
+      "body": "Keep one transaction per row and one field per column. Below is an illustrative sheet with the running balance shown on each row.",
+      "table": {
+        "caption": "Illustrative bank statement Excel sheet",
+        "columns": ["Date", "Description", "Amount", "Balance"],
+        "rows": [
+          {"cells": ["03/02/2026", "PAYROLL DEPOSIT", "1600.00", "4010.50"]},
+          {"cells": ["03/04/2026", "OFFICE SUPPLY SHOP", "-86.20", "3924.30"]},
+          {"cells": ["03/06/2026", "ACCOUNT FEE", "-12.00", "3912.30"]}
+        ]
+      },
+      "items": [
+        {
+          "title": "Dates in one format",
+          "body": "Use the statement's date order consistently. If dates stay as text, sorting can be alphabetical rather than chronological; convert the column to Date if Excel recognises the order."
+        },
+        {
+          "title": "Amounts as signed numbers",
+          "body": "Credits positive, debits negative, two decimal places, no currency symbol inside the cell. That lets SUM, filters and pivot tables work without cleanup."
+        },
+        {
+          "title": "A balance column you can trust",
+          "body": "When the statement prints a running balance, keep it beside the amount. It is the fastest way to spot a missing or duplicated row."
+        }
+      ]
+    },
+    {
+      "id": "balance-formulas",
+      "title": "The formulas that verify the sheet",
+      "body": "You do not need to recalculate the bank's balance; you only need to confirm the exported rows reproduce it. Assume headers are in row 1, Amount is column C and Balance is column D.",
+      "items": [
+        {
+          "title": "Check the running chain",
+          "body": "In E3 enter =IF(ROUND(D3-D2-C3,2)=0,\"OK\",\"CHECK\") and fill down. Each row should equal the previous balance plus its amount. A CHECK flags the exact row that breaks the chain."
+        },
+        {
+          "title": "Check the first row separately",
+          "body": "Row 2 has no previous transaction row in the sheet. Compare D2 yourself against the statement opening balance plus C2; once that matches, the formula can run from E3 down."
+        },
+        {
+          "title": "Check the closing balance",
+          "body": "Sum column C over all transaction rows. The total should equal the statement closing balance minus its opening balance. If it does not, do not nudge the total - find the row."
+        },
+        {
+          "title": "Watch fee and interest lines",
+          "body": "Bank fees and interest posts belong in the sheet even when they have no matching receipt. Leaving them out makes an otherwise correct export look unbalanced."
+        }
+      ]
+    },
+    {
+      "id": "format-as-table",
+      "title": "Turn the range into an Excel table",
+      "body": "Formatting the rows as an Excel table gives you filter buttons, banded rows and structured references without changing the data.",
+      "steps": [
+        {
+          "title": "Select the whole block including headers",
+          "body": "Click any cell in the data and press Ctrl+T (Windows) or Command+T (Mac). Confirm the range covers the header row and every transaction."
+        },
+        {
+          "title": "Name the table",
+          "body": "On the Table Design tab, give it a clear name such as Statement_2026_03. That name makes formulas and later pivots easier to read."
+        },
+        {
+          "title": "Freeze the header row",
+          "body": "Use View > Freeze Panes > Freeze Top Row so dates and column names stay visible while you scroll a long statement."
+        },
+        {
+          "title": "Format Amount and Balance as numbers",
+          "body": "Apply Number format with two decimals and red or parentheses for negatives. Keep the minus sign so SUM still treats debits as negative numbers."
+        }
+      ]
+    },
+    {
+      "id": "common-sheet-mistakes",
+      "title": "Common spreadsheet mistakes to avoid",
+      "body": "These small formatting choices cause most of the trouble when a statement sheet is shared or imported.",
+      "items": [
+        {
+          "title": "Typing totals into the transaction list",
+          "body": "A total row inside the data becomes a transaction when you filter or pivot. Keep totals in a separate summary area or rely on Excel's table total row."
+        },
+        {
+          "title": "Merging cells in the data range",
+          "body": "Merged cells break sorting and table formatting. Keep one header cell per column and remove blank spacer rows between transactions."
+        },
+        {
+          "title": "Pasting amounts as text",
+          "body": "If numbers sit on the left side of the cell and will not sum, they are text. Use the .xlsx export for numeric cells or use Text to Columns and convert the amount column."
+        },
+        {
+          "title": "Leaving the opening balance out of sight",
+          "body": "Put the opening balance in a labelled cell above the summary, or compare row 2 manually. The running-balance formula needs a correct starting point."
+        }
+      ]
+    },
+    {
+      "id": "three-ways",
+      "title": "Three ways to get the data into the sheet",
+      "body": "Pick the one that fits where the data is going next.",
+      "items": [
+        {
+          "title": "Download the .xlsx workbook",
+          "body": "The quickest path for Excel and Google Sheets: numeric amounts, clean headers and an optional balance column are already separated. See [bank statement to Excel](/bank-statement-to-excel/) for the export details."
+        },
+        {
+          "title": "Export CSV and import",
+          "body": "Use this when an import wizard or accounting tool expects CSV. The [bank statement to CSV guide](/bank-statement-to-csv/) explains delimiter and date-order settings."
+        },
+        {
+          "title": "Copy the preview rows",
+          "body": "For a one-off small statement, copy the preview rows straight into an existing sheet. Check that columns align and amounts are numeric before adding formulas."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I turn a bank statement PDF into an Excel sheet?",
+      "answer": "For a text-based PDF, open the free browser converter, select the statement, check the preview rows and download the .xlsx workbook. The workbook has separate Date, Description, Amount and Balance columns ready to format as an Excel table."
+    },
+    {
+      "question": "Which Excel formula checks a running balance?",
+      "answer": "With Amount in column C and Balance in column D, enter =IF(ROUND(D3-D2-C3,2)=0,\"OK\",\"CHECK\") in E3 and fill down. It confirms that each row balance equals the previous balance plus its amount; check the first row against the opening balance manually."
+    },
+    {
+      "question": "Should amounts be positive or negative?",
+      "answer": "Keep credits positive and debits negative. Signed numbers let SUM subtract spending from deposits and make a running-balance check work without extra columns."
+    },
+    {
+      "question": "Can I import the statement into Google Sheets?",
+      "answer": "Yes. Upload the .xlsx workbook or import the CSV through File > Import in Google Sheets. Check delimiter settings for CSV and confirm dates and amounts are read as expected."
+    },
+    {
+      "question": "Is this sheet workflow free?",
+      "answer": "Yes for text-based PDF statements: the conversion and .xlsx export run in your browser with no account. Scanned statements need the paid cloud plans because they require OCR."
+    }
+  ]
+}

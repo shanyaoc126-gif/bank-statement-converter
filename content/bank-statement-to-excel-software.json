@@ -1,0 +1,128 @@
+{
+  "updatedAt": "2027-01-02",
+  "h1": "Bank Statement to Excel Software: What You Need",
+  "toolHint": "Try the [free browser converter](/) first if your PDF has selectable text; it prints the same Date, Description, Amount and Balance columns this guide compares.",
+  "heroText": "Searching for bank statement to Excel software usually means one of two things: you want a file in Excel today, or you want a tool that handles scanned statements every month. The right choice depends on whether your PDF has a text layer and how the rows will be used, not on the longest feature list.",
+  "ctas": [
+    {
+      "label": "Try the free converter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See scan pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer-first",
+      "title": "The short answer: match the tool to the PDF",
+      "body": "Most statements downloaded from online banking contain selectable text. For those, a browser converter is the quickest and cheapest route: no install, no account and no upload on the free path. If your statement is a scan or photo, a browser text parser cannot read it; use your bank's native export if one exists, or a paid OCR converter such as the scanned-page plans on the [pricing page](/pricing/).",
+      "steps": [
+        {
+          "title": "Run the selection test",
+          "body": "Open the PDF and drag across a transaction line. Selectable words mean it is text-based and ready for a free in-browser conversion."
+        },
+        {
+          "title": "Check what your bank offers",
+          "body": "Look for a Download or Export button in online banking. If it already offers CSV or Excel, you can skip conversion for future statements."
+        },
+        {
+          "title": "Choose the path for scans",
+          "body": "Image-only pages need OCR. Use a paid cloud plan or another OCR service when you need those pages turned into rows."
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "Four options compared",
+      "body": "The table groups the common ways to get a statement into Excel by what they handle best. Prices change, so check each provider before paying; the column that matters most is whether your file has a text layer.",
+      "table": {
+        "caption": "Common bank statement to Excel options",
+        "columns": ["Option", "Best for", "Scanned PDFs?", "Cost model"],
+        "rows": [
+          {"cells": ["In-browser converter (this site)", "Text-based PDFs, quick one-off or monthly conversion", "No - paid cloud plans handle scans", "Free for text-based statements"]},
+          {"cells": ["Bank online export", "Accounts where the bank offers CSV or Excel downloads", "Depends on the bank", "Included with online banking"]},
+          {"cells": ["Spreadsheet PDF importer", "Simple single-page PDFs opened inside Excel or Sheets", "Limited; OCR support varies by app", "Included in the spreadsheet app or subscription"]},
+          {"cells": ["Paid OCR statement converter", "Scanned, photographed or image-only statements", "Yes", "Subscription or pay-per-page"]}
+        ]
+      }
+    },
+    {
+      "id": "free-is-not-all-the-same",
+      "title": "What free bank statement to Excel software usually hides",
+      "body": "Free sounds simple until you hit a page cap or a sign-up wall. Before uploading a statement to any free converter, check these points.",
+      "items": [
+        {
+          "title": "Page or file limits",
+          "body": "Some tools let you preview a result and then charge to download it, or give a small monthly page allowance. Check the limit before uploading a multi-page statement."
+        },
+        {
+          "title": "Upload vs local processing",
+          "body": "A server-side converter uploads your statement. A browser converter parses on your device on the free path, so financial data does not leave the computer. Read the privacy page for the scan exception."
+        },
+        {
+          "title": "Output columns",
+          "body": "A transaction list without dates, separate amounts or a running balance is hard to reconcile. Look for Date, Description, Amount and an optional Balance column."
+        },
+        {
+          "title": "Export formats",
+          "body": "If the tool only shows a table on screen, you will end up copying by hand. Prefer one that exports both .xlsx and CSV."
+        }
+      ]
+    },
+    {
+      "id": "choose-by-use",
+      "title": "Choose by what happens after conversion",
+      "body": "The destination decides whether you want a workbook or a plain CSV. Both are exports from the same preview in the browser tool.",
+      "items": [
+        {
+          "title": "Bookkeeping or tax filing",
+          "body": "Use the .xlsx workbook if you plan to sort, filter or add check formulas. Read [bank statement to Excel](/bank-statement-to-excel/) for the reconciliation checks."
+        },
+        {
+          "title": "Accounting software import",
+          "body": "Use CSV when QuickBooks, Xero or another importer asks for it. The [bank statement to CSV guide](/bank-statement-to-csv/) covers delimiters and import settings."
+        },
+        {
+          "title": "Clean sheet for a model",
+          "body": "Use the [Excel sheet workflow](/bank-statement-to-excel-sheet/) when you want to format the rows as a table and verify the running balance with formulas."
+        }
+      ]
+    },
+    {
+      "id": "privacy-choice",
+      "title": "Privacy: local parsing vs cloud OCR",
+      "body": "A browser-based converter runs the free text-layer parsing inside the tab; the PDF is not uploaded on that path. Any OCR service for scanned pages has to receive the page images or file on a server to recognize the text, so read its retention policy first. This site's [privacy policy](/privacy/) describes both paths."
+    },
+    {
+      "id": "when-to-pay",
+      "title": "When paying for software makes sense",
+      "body": "Pay for OCR only when the statement lacks a text layer, or when a monthly workflow needs review tools that a basic converter does not provide. For a text-based PDF you can convert in seconds for free, a subscription adds cost without improving the arithmetic. See [pricing](/pricing/) for what the paid plans on this site add."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best free bank statement to Excel software?",
+      "answer": "For a text-based PDF, a browser converter that processes the file on your device is the simplest free option: no install, no account and both .xlsx and CSV export. Scanned statements are not handled by the free path and need OCR."
+    },
+    {
+      "question": "Do I need to install software to convert a bank statement?",
+      "answer": "No. A modern browser can run the free converter. An installation is only relevant if you choose a desktop OCR product or your bank provides a desktop export tool."
+    },
+    {
+      "question": "Can free software read scanned bank statements?",
+      "answer": "Usually not reliably. A scan has no text layer, so it needs OCR running on a server or in a more capable desktop app. This site's free browser path handles text-based PDFs; the paid cloud plans handle scanned pages."
+    },
+    {
+      "question": "Is it safe to upload a bank statement to an online converter?",
+      "answer": "Check where processing happens. A browser tool can parse text-based statements locally without uploading. A server-based converter receives your file, so review its privacy policy and retention terms before uploading sensitive statements."
+    },
+    {
+      "question": "Which export should I pick for QuickBooks or Xero?",
+      "answer": "CSV is usually the format accounting import wizards expect. Download CSV from the preview, keep the header row and choose the delimiter your importer supports. The CSV guide explains the details."
+    }
+  ]
+}

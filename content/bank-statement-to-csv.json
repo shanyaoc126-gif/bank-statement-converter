@@ -1,0 +1,160 @@
+{
+  "updatedAt": "2027-01-02",
+  "h1": "Convert a Bank Statement to CSV",
+  "toolHint": "The CSV export sits beside the Excel export in the [browser converter](/); both use the same checked preview rows.",
+  "heroText": "A bank statement CSV gives accounting software and spreadsheet tools a plain-text table they can import. You can create one from a text-based PDF statement in your browser: no account, no upload on the free path, and a choice of comma, semicolon or tab delimiter.",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the Excel guide",
+      "href": "/bank-statement-to-excel/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer-first",
+      "title": "The short answer: three steps",
+      "body": "You do not need a separate CSV converter. The same in-browser statement tool that builds an Excel workbook also writes CSV from the transaction preview. The flow is:",
+      "steps": [
+        {
+          "title": "Convert the PDF statement",
+          "body": "Open the [home page](/), choose the statement PDF, and let the browser parse the text layer into rows."
+        },
+        {
+          "title": "Check the preview",
+          "body": "Fix any date, description or amount cell, and decide whether you want the running Balance column included."
+        },
+        {
+          "title": "Download the CSV",
+          "body": "Pick the delimiter - comma is standard - then click CSV export. The file downloads as a .csv with a header row for Date, Description, Amount and optional Balance."
+        }
+      ]
+    },
+    {
+      "id": "csv-or-excel",
+      "title": "CSV or Excel: which file should you use?",
+      "body": "Both exports come from the same rows, so the choice is about what opens the file next. CSV is plain text: one table, no formatting, no formulas and no second sheet. Excel (.xlsx) keeps amounts as real numbers and is easier to filter, style and reconcile.",
+      "items": [
+        {
+          "title": "Use CSV for import wizards",
+          "body": "Accounting software, bookkeeping portals and bank feed importers usually ask for CSV. They map columns such as Date, Description and Amount to their own fields."
+        },
+        {
+          "title": "Use XLSX for checking and filing",
+          "body": "If you want to add a check column, formulas or a pivot table before sending data anywhere, download the workbook described in the [bank statement to Excel guide](/bank-statement-to-excel/)."
+        },
+        {
+          "title": "Use CSV for a plain data handoff",
+          "body": "When a system cannot read .xlsx, CSV is the lowest-common-denominator table format. Keep the header row and reopen it in a text editor if a column looks wrong."
+        }
+      ]
+    },
+    {
+      "id": "what-the-csv-contains",
+      "title": "What the CSV output contains",
+      "body": "The export writes a header row followed by one row per transaction. Amounts are plain signed decimals to two places, with credits positive and debits negative. The Balance column is included when it is switched on and left blank if the statement prints no running balance. Below is an illustrative set of rows after export.",
+      "table": {
+        "caption": "Illustrative CSV columns and rows",
+        "columns": ["Date", "Description", "Amount", "Balance"],
+        "rows": [
+          {"cells": ["03/02/2026", "PAYROLL DEPOSIT", "1600.00", "4010.50"]},
+          {"cells": ["03/04/2026", "OFFICE SUPPLY SHOP", "-86.20", "3924.30"]},
+          {"cells": ["03/06/2026", "ACCOUNT FEE", "-12.00", "3912.30"]}
+        ]
+      }
+    },
+    {
+      "id": "delimiter",
+      "title": "Comma, semicolon or tab: picking a delimiter",
+      "body": "A CSV file separates fields with a delimiter, and the right choice depends on your locale and the program that opens the file. The converter offers comma, semicolon and tab.",
+      "items": [
+        {
+          "title": "Comma",
+          "body": "The default for most English-language tools and importers. If descriptions contain commas, those fields are quoted so the column count stays intact."
+        },
+        {
+          "title": "Semicolon",
+          "body": "Many European locales use a decimal comma, so Excel expects semicolons between fields. Exporting with a semicolon prevents all columns landing in one cell."
+        },
+        {
+          "title": "Tab",
+          "body": "Some accounting importers and legacy tools expect tab-separated values. Use tab when an importer rejects comma and semicolon files."
+        }
+      ]
+    },
+    {
+      "id": "import-next",
+      "title": "Importing the CSV into accounting software",
+      "body": "The CSV contains a clean header row, so most importers can map columns without cleanup. These official guides cover the common destinations.",
+      "items": [
+        {
+          "title": "Excel and Google Sheets",
+          "body": "Use Excel's Text Import Wizard or [Google Sheets import steps](https://support.google.com/docs/answer/40608) and pick the delimiter you exported with. Check that dates land in the expected day/month order."
+        },
+        {
+          "title": "QuickBooks Online",
+          "body": "Bank transactions are imported from CSV through the Banking section. [QuickBooks' walkthrough](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-excel-csv-files-to-qbo/00/186374) shows the date and column mapping steps."
+        },
+        {
+          "title": "Xero",
+          "body": "Xero imports one bank account at a time. Its [import and mapping guide](https://central.xero.com/s/article/Import-and-map-bank-statements) lists the columns the statement template expects."
+        }
+      ]
+    },
+    {
+      "id": "common-fixes",
+      "title": "Common CSV problems and fixes",
+      "body": "If the CSV opens but looks wrong, the file usually is not corrupt. One setting explains most cases.",
+      "items": [
+        {
+          "title": "Everything lands in column A",
+          "body": "The spreadsheet used the wrong delimiter. Re-import with the delimiter you chose; in Excel use Data > From Text/CSV and select comma, semicolon or tab."
+        },
+        {
+          "title": "Dates move to the wrong month",
+          "body": "A day/month order mismatch. Set the column to Date before importing in Excel, or choose the matching date order in the import wizard."
+        },
+        {
+          "title": "Amounts will not add up",
+          "body": "Some programs treat pasted amounts as text. Prefer the .xlsx export for numeric cells, or convert the Amount column to numbers after import."
+        },
+        {
+          "title": "Leading zeros disappear",
+          "body": "Spreadsheet programs may drop zeros at the start of account or reference numbers. Format that column as text before opening, or keep the original PDF as the source of truth."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Where the file goes",
+      "body": "Text-based PDFs are parsed in the browser tab on the free path; the file is not uploaded to this site and no account is required. Scanned pages require the server-side recognition described in the [privacy policy](/privacy/) and the [paid plans](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is bank statement to CSV conversion free?",
+      "answer": "Yes for text-based PDF statements. The conversion runs in your browser with no sign-up and no page cap, and both CSV and .xlsx exports are included. Scanned statements need the paid cloud plans."
+    },
+    {
+      "question": "Does the CSV include a header row?",
+      "answer": "Yes. The first line is Date,Description,Amount and, when the balance toggle is on, Balance. Each transaction follows on its own line with a signed two-decimal amount."
+    },
+    {
+      "question": "Can I choose a semicolon delimiter?",
+      "answer": "Yes. The converter offers comma, semicolon and tab. Semicolon is useful in locales where a comma is the decimal separator and spreadsheet software expects semicolons between fields."
+    },
+    {
+      "question": "Can I hide the Balance column?",
+      "answer": "Yes. Turn off the include-balance option in the preview and the exported CSV will contain only Date, Description and Amount."
+    },
+    {
+      "question": "Can I get an Excel file from the same statement?",
+      "answer": "Yes. The same preview exports an .xlsx workbook with numeric amounts and a running balance column. Read [bank statement to Excel](/bank-statement-to-excel/) for the workbook checks."
+    }
+  ]
+}

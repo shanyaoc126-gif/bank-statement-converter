@@ -34,5 +34,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/how-to-convert-bank-statement-to-excel/": GuidePage,
+  "/bank-statement-to-excel/": GuidePage,
+  "/bank-statement-to-csv/": GuidePage,
+  "/bank-statement-to-excel-software/": GuidePage,
+  "/bank-statement-to-excel-sheet/": GuidePage,
 };
 
